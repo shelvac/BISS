@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BiSS — Because I Said So</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF385C; --coral-dark: #E31C5F; --coral-soft: #FFF0F3;
+    --ink: #222222; --ink-soft: #484848; --muted: #717171;
+    --line: #EBEBEB; --line-soft: #F7F7F7; --bg: #FFFFFF;
+    --verified: #008A05; --verified-soft: #EAFBEC;
+    --warning: #B45309; --warning-soft: #FEF3C7; --warning-mid: #F59E0B;
+    --danger: #B91C1C; --danger-soft: #FEE2E2;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 28px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input { font-family: inherit; }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); padding: 16px 80px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 800; font-size: 24px; letter-spacing: -0.03em; color: var(--coral); }
+  .logo-mark { width: 32px; height: 32px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 16px; }
+  .nav-tabs { display: flex; gap: 4px; background: var(--line-soft); border-radius: var(--radius-pill); padding: 4px; }
+  .nav-tab { padding: 10px 18px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--ink-soft); cursor: pointer; transition: all 0.2s; }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { background: white; color: var(--ink); box-shadow: var(--shadow-sm); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-pill { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: var(--radius-pill); cursor: pointer; transition: box-shadow 0.2s; }
+  .nav-pill:hover { box-shadow: var(--shadow-md); }
+  .nav-pill-text { font-size: 14px; font-weight: 500; }
+  .nav-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+
+  .screen { display: none; animation: fadeIn 0.3s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HOME */
+  .hero { max-width: 1280px; margin: 0 auto; padding: 48px 80px 64px; }
+  .hero-h1 { font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 16px; max-width: 720px; }
+  .hero-sub { font-size: 18px; color: var(--muted); max-width: 560px; margin-bottom: 40px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .action-card { background: white; border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 40px; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; }
+  .action-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .action-icon { width: 64px; height: 64px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; font-size: 30px; }
+  .action-card.read .action-icon { background: var(--coral-soft); }
+  .action-card.write .action-icon { background: #F0F9F1; }
+  .action-card h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .action-card p { font-size: 16px; color: var(--muted); margin-bottom: 28px; max-width: 400px; }
+  .action-card-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--ink); color: white; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; transition: background 0.2s; }
+  .action-card:hover .action-card-btn { background: var(--coral); }
+  .action-card-arrow { transition: transform 0.25s; }
+  .action-card:hover .action-card-arrow { transform: translateX(4px); }
+
+  /* Guidelines banner */
+  .guidelines-card { background: var(--verified-soft); border-radius: var(--radius-xl); padding: 24px 28px; margin-bottom: 56px; display: flex; align-items: center; gap: 20px; }
+  .guidelines-icon { width: 52px; height: 52px; background: var(--verified); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .guidelines-text { flex: 1; }
+  .guidelines-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .guidelines-body { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  .guidelines-link { background: white; color: var(--ink); padding: 10px 20px; border-radius: var(--radius-pill); font-weight: 600; font-size: 13px; cursor: pointer; border: 1px solid var(--line); white-space: nowrap; }
+  .guidelines-link:hover { background: var(--line-soft); }
+
+  .section-h { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; margin-top: 56px; }
+  .section-h:first-of-type { margin-top: 0; }
+  .section-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-link { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+
+  .trending { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .trend-card { cursor: pointer; transition: transform 0.2s; }
+  .trend-card:hover { transform: scale(1.02); }
+  .trend-img { aspect-ratio: 1 / 1; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px; position: relative; background: linear-gradient(135deg, #FFE5E5, #FFD1DC); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+  .trend-card:nth-child(2) .trend-img { background: linear-gradient(135deg, #E5F1FF, #D1E3FF); }
+  .trend-card:nth-child(3) .trend-img { background: linear-gradient(135deg, #FFF4E5, #FFE8C2); }
+  .trend-card:nth-child(4) .trend-img { background: linear-gradient(135deg, #E8FFE5, #C9F0C0); }
+  .trend-badge { position: absolute; top: 12px; left: 12px; background: white; padding: 6px 12px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: var(--shadow-sm); }
+  .trend-heart { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.4); color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .trend-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .trend-name { font-weight: 600; font-size: 15px; }
+  .trend-rating { font-size: 14px; }
+  .trend-type { font-size: 14px; color: var(--muted); }
+  .trend-count { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+  .people-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .person-tile { text-align: center; cursor: pointer; transition: transform 0.2s; }
+  .person-tile:hover { transform: translateY(-2px); }
+  .person-tile-pic { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; margin-bottom: 12px; background: linear-gradient(135deg, #FF385C, #FFB400); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 36px; position: relative; box-shadow: var(--shadow-sm); }
+  .person-tile:nth-child(2) .person-tile-pic { background: linear-gradient(135deg, #4A90E2, #9B59B6); }
+  .person-tile:nth-child(3) .person-tile-pic { background: linear-gradient(135deg, #08AEEA, #2AF598); }
+  .person-tile:nth-child(4) .person-tile-pic { background: linear-gradient(135deg, #FF6B6B, #FFB400); }
+  .person-tile:nth-child(5) .person-tile-pic { background: linear-gradient(135deg, #6C5CE7, #FD79A8); }
+  .person-tile:nth-child(6) .person-tile-pic { background: linear-gradient(135deg, #00B894, #00CEC9); }
+  .person-tile-tick { position: absolute; bottom: 4px; right: 4px; width: 24px; height: 24px; background: var(--verified); color: white; border-radius: 50%; border: 3px solid white; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; }
+  .person-tile-name { font-weight: 600; font-size: 14px; }
+  .person-tile-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ===== CELEBRITY ROUTES SHELF ===== */
+  .celeb-shelf-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 24px; margin-top: 56px;
+  }
+  .celeb-shelf-title {
+    font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .celeb-shelf-title .gold-pill {
+    background: linear-gradient(135deg, #D4A437, #A8821C);
+    color: white;
+    padding: 4px 12px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .celeb-routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .celeb-route {
+    aspect-ratio: 5 / 6;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    color: white;
+  }
+  .celeb-route:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .celeb-route::before {
+    content: '';
+    position: absolute; inset: 0;
+    z-index: 0;
+  }
+  .celeb-route:nth-child(1)::before { background: linear-gradient(180deg, #1a0f2e 0%, #4a2c6e 60%, rgba(0,0,0,0.85) 100%); }
+  .celeb-route:nth-child(2)::before { background: linear-gradient(180deg, #2d3561 0%, #6B5B95 60%, rgba(0,0,0,0.85) 100%); }
+  .celeb-route:nth-child(3)::before { background: linear-gradient(180deg, #c19c63 0%, #5d4037 60%, rgba(0,0,0,0.85) 100%); }
+  .celeb-route-decor {
+    position: absolute; right: -20px; top: 40px;
+    font-size: 180px; opacity: 0.18;
+    z-index: 0;
+    line-height: 1;
+  }
+  .celeb-route > * { position: relative; z-index: 1; }
+  .celeb-route-meta-pill {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #D4A437, #A8821C);
+    padding: 4px 12px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: auto;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .celeb-route-by {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .celeb-route-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #F472B6, #C084FC, #818CF8);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    position: relative;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .celeb-route:nth-child(2) .celeb-route-avatar { background: linear-gradient(135deg, #34D399, #60A5FA); }
+  .celeb-route:nth-child(3) .celeb-route-avatar { background: linear-gradient(135deg, #FBBF24, #F87171); }
+  .celeb-route-avatar-tick {
+    position: absolute; bottom: -2px; right: -2px;
+    width: 14px; height: 14px;
+    background: linear-gradient(135deg, #D4A437, #A8821C);
+    color: white;
+    border-radius: 50%;
+    border: 2px solid #1a0f2e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7px; font-weight: 900;
+  }
+  .celeb-route-by-name {
+    font-size: 13px; font-weight: 700;
+  }
+  .celeb-route-by-meta { font-size: 11px; opacity: 0.75; }
+  .celeb-route-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .celeb-route-info {
+    font-size: 13px; opacity: 0.85;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .celeb-route-info .meta-dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: 0.6; }
+
+  /* ===== CHAT ===== */
+  .chat-page { max-width: 760px; margin: 0 auto; padding: 32px 24px 200px; }
+  .chat-header { text-align: center; margin-bottom: 20px; }
+  .chat-header h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .chat-header p { font-size: 16px; color: var(--muted); }
+
+  /* Tone-meter strip at top of chat */
+  .tone-strip {
+    background: var(--line-soft);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .tone-icon {
+    width: 28px; height: 28px; background: var(--verified); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; flex-shrink: 0;
+  }
+  .tone-text { flex: 1; color: var(--ink-soft); }
+  .tone-text strong { color: var(--ink); }
+  .tone-link { color: var(--ink); font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+  /* Try-it banner */
+  .try-banner {
+    background: var(--warning-soft); border: 1px solid #FCD34D;
+    border-radius: var(--radius-md); padding: 14px 18px;
+    margin-bottom: 24px; font-size: 13px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .try-banner-icon { font-size: 18px; }
+  .try-banner strong { font-weight: 700; }
+
+  .chat-stream { display: flex; flex-direction: column; gap: 16px; }
+  .msg { display: flex; gap: 12px; max-width: 85%; animation: msgIn 0.4s ease both; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .msg.system { align-self: center; max-width: 100%; width: 100%; }
+  .msg-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .msg.biss .msg-avatar { background: var(--coral); color: white; }
+  .msg.user .msg-avatar { background: linear-gradient(135deg, #FF385C, #FFB400); color: white; }
+  .msg-bubble { padding: 14px 18px; background: var(--line-soft); border-radius: 20px; font-size: 15px; line-height: 1.5; }
+  .msg.biss .msg-bubble { border-bottom-left-radius: 4px; }
+  .msg.user .msg-bubble { background: var(--ink); color: white; border-bottom-right-radius: 4px; }
+
+  /* Content tags inside published text */
+  .tag-mod {
+    display: inline-block;
+    background: #FFF5DC; color: var(--warning);
+    padding: 1px 8px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 700;
+    font-family: 'DM Sans', monospace;
+    margin: 0 2px;
+    cursor: help;
+  }
+  .tag-mod.mean { background: #FEE2E2; color: var(--danger); }
+  .tag-mod.scary { background: #FEE2E2; color: var(--danger); }
+  .tag-mod.private { background: #DBEAFE; color: #1E40AF; }
+  .tag-mod.personal { background: #DBEAFE; color: #1E40AF; }
+  .tag-mod.toospecific { background: #DBEAFE; color: #1E40AF; }
+  .tag-mod.fake { background: #F3E8FF; color: #6B21A8; }
+  .tag-mod.spam { background: #F3E8FF; color: #6B21A8; }
+
+  /* Moderation alert card (when user types something problematic) */
+  .moderation-card {
+    background: var(--warning-soft);
+    border: 1.5px solid var(--warning-mid);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    width: 100%;
+    animation: msgIn 0.4s ease both;
+    box-shadow: var(--shadow-sm);
+  }
+  .moderation-card.danger {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+  }
+  .mod-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .mod-icon-big {
+    width: 40px; height: 40px; background: var(--warning); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .moderation-card.danger .mod-icon-big { background: var(--danger); }
+  .mod-title { font-weight: 700; font-size: 16px; }
+  .mod-tag-label {
+    margin-left: auto; background: white; padding: 4px 12px;
+    border-radius: var(--radius-pill); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--warning);
+    border: 1px solid var(--warning-mid);
+  }
+  .moderation-card.danger .mod-tag-label { color: var(--danger); border-color: var(--danger); }
+  .mod-body { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 14px; }
+  .mod-body strong { color: var(--ink); }
+  .mod-quote {
+    background: white; border-radius: var(--radius-md);
+    padding: 14px 16px; font-size: 14px; line-height: 1.5;
+    margin-bottom: 14px; border-left: 3px solid var(--warning);
+    font-style: italic; color: var(--ink-soft);
+  }
+  .moderation-card.danger .mod-quote { border-left-color: var(--danger); }
+  .mod-quote .strikeout { text-decoration: line-through; text-decoration-color: rgba(0,0,0,0.5); }
+  .mod-suggest {
+    background: var(--verified-soft); border-radius: var(--radius-md);
+    padding: 14px 16px; margin-bottom: 16px;
+    border-left: 3px solid var(--verified);
+  }
+  .mod-suggest-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--verified); margin-bottom: 6px; }
+  .mod-suggest-text { color: var(--ink); font-weight: 500; font-size: 14px; line-height: 1.5; }
+  .mod-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mod-actions button { padding: 10px 18px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .mod-actions .accept-suggest { background: var(--ink); color: white; }
+  .mod-actions .accept-suggest:hover { background: var(--coral); }
+  .mod-actions .rewrite { background: white; color: var(--ink); border: 1px solid var(--ink); }
+  .mod-actions .rewrite:hover { background: var(--line-soft); }
+  .mod-actions .learn-more { background: transparent; color: var(--ink-soft); text-decoration: underline; padding: 10px 8px; }
+
+  /* AI-content soft nudge */
+  .moderation-card.soft-nudge { background: #EFF6FF; border-color: #93C5FD; }
+  .moderation-card.soft-nudge .mod-icon-big { background: #2563EB; }
+  .moderation-card.soft-nudge .mod-tag-label { color: #2563EB; border-color: #93C5FD; }
+
+  /* Strike warning (cumulative violation reminder) */
+  .strike-card {
+    background: white; border: 1px solid var(--line);
+    border-radius: var(--radius-md); padding: 14px 16px;
+    margin-top: 12px; display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+  }
+  .strike-card .dots { display: flex; gap: 4px; }
+  .strike-card .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--line); border: 1px solid var(--line);
+  }
+  .strike-card .dot.warn { background: var(--warning-mid); border-color: var(--warning-mid); }
+  .strike-card .dot.danger { background: var(--danger); border-color: var(--danger); }
+  .strike-card-text { flex: 1; color: var(--ink-soft); }
+  .strike-card-text strong { color: var(--ink); }
+
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip { padding: 8px 16px; border: 1px solid var(--line); background: white; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip.selected { background: var(--ink); color: white; border-color: var(--ink); }
+
+  /* Input bar with tone meter */
+  .input-wrap { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(720px, calc(100% - 32px)); z-index: 30; }
+  .input-bar { background: white; border: 1.5px solid var(--verified); border-radius: var(--radius-pill); padding: 6px 6px 6px 22px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-lg); transition: border-color 0.3s; }
+  .input-bar.warning { border-color: var(--warning-mid); }
+  .input-bar.danger { border-color: var(--danger); }
+  .input-bar input { flex: 1; border: none; outline: none; font-size: 15px; padding: 12px 0; color: var(--ink); background: transparent; }
+  .input-bar input::placeholder { color: var(--muted); }
+  .input-status { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--verified); padding-right: 6px; white-space: nowrap; }
+  .input-bar.warning .input-status { color: var(--warning); }
+  .input-bar.danger .input-status { color: var(--danger); }
+  .input-status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .send-btn { background: var(--coral); color: white; padding: 12px 20px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; transition: background 0.2s; display: flex; align-items: center; gap: 6px; }
+  .send-btn:hover { background: var(--coral-dark); }
+  .send-btn:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+  .input-helper { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; padding: 0 12px; }
+  .input-helper strong { color: var(--verified); }
+  .input-helper.warning strong { color: var(--warning); }
+  .input-helper.danger strong { color: var(--danger); }
+
+  /* Verdict card */
+  .verdict { margin-top: 32px; background: white; border: 1px solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
+  .verdict-top { background: linear-gradient(135deg, #FFF5F6, #FFE8EC); padding: 28px; border-bottom: 1px solid var(--line); }
+  .verdict-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--coral); margin-bottom: 12px; }
+  .verdict-subject { display: flex; align-items: center; gap: 16px; }
+  .verdict-logo { width: 56px; height: 56px; border-radius: var(--radius-md); background: white; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: var(--shadow-sm); }
+  .verdict-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .verdict-type { font-size: 14px; color: var(--muted); }
+  .verdict-body { padding: 28px; }
+  .verdict-rating { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .stars { font-size: 24px; color: var(--coral); letter-spacing: 2px; }
+  .stars .empty { color: var(--line); }
+  .rating-num { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  .rating-num small { font-size: 16px; color: var(--muted); font-weight: 400; }
+  .rating-note { margin-left: auto; font-size: 13px; color: var(--muted); max-width: 180px; text-align: right; }
+  .verdict-story { font-size: 16px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 20px; }
+
+  /* Authenticity score block */
+  .authenticity {
+    background: var(--verified-soft); border-radius: var(--radius-md);
+    padding: 16px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .auth-score {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--verified); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; flex-shrink: 0;
+    border: 3px solid white; box-shadow: 0 0 0 2px var(--verified);
+  }
+  .auth-text { flex: 1; }
+  .auth-title {
+    font-weight: 700; font-size: 14px; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .auth-badge {
+    background: var(--verified); color: white;
+    padding: 2px 8px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .auth-body { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+  .verdict-check { background: var(--verified-soft); border-radius: var(--radius-md); padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-soft); margin-bottom: 20px; }
+  .verdict-check-icon { width: 22px; height: 22px; background: var(--verified); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex-shrink: 0; }
+  .verdict-actions { display: flex; gap: 12px; }
+  .btn { padding: 12px 24px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; transition: all 0.2s; cursor: pointer; }
+  .btn.secondary { border: 1px solid var(--ink); background: white; color: var(--ink); }
+  .btn.secondary:hover { background: var(--line-soft); }
+  .btn.primary { background: var(--coral); color: white; }
+  .btn.primary:hover { background: var(--coral-dark); }
+
+  /* ===== DISCOVER ===== */
+  .discover { max-width: 1280px; margin: 0 auto; padding: 32px 80px 64px; }
+  .search-hero { background: white; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 8px; display: flex; align-items: stretch; box-shadow: var(--shadow-md); max-width: 860px; margin: 0 auto 24px; overflow: hidden; }
+  .search-seg { padding: 14px 28px; display: flex; flex-direction: column; cursor: pointer; border-radius: var(--radius-pill); transition: background 0.2s; flex: 1; }
+  .search-seg:hover { background: var(--line-soft); }
+  .search-seg + .search-seg { border-left: 1px solid var(--line); }
+  .search-seg-label { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .search-seg-val { font-size: 14px; color: var(--muted); border: none; background: none; outline: none; }
+  .search-btn { background: var(--coral); color: white; border-radius: var(--radius-pill); padding: 0 24px; display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 4px; }
+  .search-btn:hover { background: var(--coral-dark); }
+  .sub-tabs { display: flex; gap: 32px; max-width: 860px; margin: 0 auto 24px; border-bottom: 1px solid var(--line); }
+  .sub-tab { padding: 12px 4px; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .sub-tab:hover { color: var(--ink); }
+  .sub-tab.active { color: var(--ink); border-bottom-color: var(--coral); }
+  .filter-row { display: flex; gap: 12px; align-items: center; margin-bottom: 32px; overflow-x: auto; padding-bottom: 4px; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .fpill { padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: white; font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+  .fpill:hover { border-color: var(--ink); }
+  .fpill.active { background: var(--ink); color: white; border-color: var(--ink); }
+  .fpill.verified { background: var(--verified); color: white; border-color: var(--verified); }
+  .fpill.verified::before { content: '✓'; width: 16px; height: 16px; background: white; color: var(--verified); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 20px; }
+  .card { cursor: pointer; transition: transform 0.2s; }
+  .card:hover { transform: scale(1.02); }
+  .card-img { aspect-ratio: 1 / 1; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px; position: relative; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+  .card:nth-child(8n+1) .card-img { background: linear-gradient(135deg, #FFE5E5, #FFD1DC); }
+  .card:nth-child(8n+2) .card-img { background: linear-gradient(135deg, #E5F1FF, #D1E3FF); }
+  .card:nth-child(8n+3) .card-img { background: linear-gradient(135deg, #FFF4E5, #FFE8C2); }
+  .card:nth-child(8n+4) .card-img { background: linear-gradient(135deg, #E8FFE5, #C9F0C0); }
+  .card:nth-child(8n+5) .card-img { background: linear-gradient(135deg, #F0E5FF, #DCC4FF); }
+  .card:nth-child(8n+6) .card-img { background: linear-gradient(135deg, #FFE5F4, #FFC2E3); }
+  .card:nth-child(8n+7) .card-img { background: linear-gradient(135deg, #E5FFF8, #C0F0E3); }
+  .card:nth-child(8n+8) .card-img { background: linear-gradient(135deg, #FFF8E5, #FFEDB8); }
+  .card-tag { position: absolute; top: 12px; left: 12px; background: white; padding: 6px 12px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: var(--shadow-sm); }
+  .card-heart { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.4); color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .card-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .card-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+  .card-rating { font-size: 14px; }
+  .card-type { font-size: 14px; color: var(--muted); }
+  .card-count { font-size: 14px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+  .card-count u { text-decoration: underline; }
+
+  /* People list */
+  .people-list { max-width: 720px; margin: 0 auto; }
+  .person-row { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: var(--radius-lg); cursor: pointer; transition: background 0.2s; }
+  .person-row:hover { background: var(--line-soft); }
+  .person-row-pic { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 22px; flex-shrink: 0; position: relative; }
+  .person-row-pic.b2 { background: linear-gradient(135deg, #4A90E2, #9B59B6); }
+  .person-row-pic.b3 { background: linear-gradient(135deg, #08AEEA, #2AF598); }
+  .person-row-pic.b4 { background: linear-gradient(135deg, #FF6B6B, #FFB400); }
+  .person-row-pic.b5 { background: linear-gradient(135deg, #6C5CE7, #FD79A8); }
+  .person-row-pic.b6 { background: linear-gradient(135deg, #00B894, #00CEC9); }
+  .person-row-pic.b7 { background: linear-gradient(135deg, #FAB1A0, #E17055); }
+  .person-row-tick { position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; background: var(--verified); color: white; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+  .person-row-info { flex: 1; min-width: 0; }
+  .person-row-handle { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .person-row-name { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .person-row-follow { padding: 8px 18px; border-radius: var(--radius-pill); background: var(--ink); color: white; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+  .person-row-follow:hover { background: var(--coral); }
+  .person-row-follow.following { background: white; color: var(--ink); border: 1px solid var(--line); }
+
+  /* PROFILE (subject) */
+  .profile { max-width: 1120px; margin: 0 auto; padding: 32px 80px 64px; }
+  .profile-hero { aspect-ratio: 16 / 6; border-radius: var(--radius-xl); background: linear-gradient(135deg, #FFE5E5 0%, #FFD1DC 50%, #FFB4C8 100%); display: flex; align-items: center; justify-content: center; font-size: 120px; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .profile-share { position: absolute; top: 20px; right: 20px; display: flex; gap: 8px; }
+  .share-pill { background: white; padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .profile-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .profile-name { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .profile-meta { font-size: 16px; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: 0.5; }
+  .profile-rating-block { background: var(--line-soft); border-radius: var(--radius-lg); padding: 20px 28px; display: flex; align-items: center; gap: 32px; }
+  .pr-num { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .pr-stars { font-size: 16px; color: var(--coral); letter-spacing: 2px; margin-top: 4px; }
+  .pr-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .pr-divider { width: 1px; height: 48px; background: var(--line); }
+  .pr-stat-num { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .profile-cols { display: grid; grid-template-columns: 1fr 360px; gap: 64px; }
+  .col-h { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .about-card { background: white; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: 100px; box-shadow: var(--shadow-sm); }
+  .about-h { font-size: 18px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .about-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px; }
+  .about-row + .about-row { border-top: 1px solid var(--line-soft); }
+  .about-k { color: var(--muted); }
+  .about-v { font-weight: 600; text-align: right; max-width: 60%; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { background: var(--line-soft); padding: 4px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500; }
+  .tag.bad { background: #FFEEEE; color: var(--coral-dark); }
+  .tag.good { background: #EAFBEC; color: var(--verified); }
+  .verify-banner { background: #EAFBEC; border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 14px; font-size: 14px; }
+
+  /* ===== GHOST PAGE STATE ===== */
+  .ghost-banner {
+    background: linear-gradient(135deg, #FFF9DB, #FFE8C2);
+    border: 1.5px dashed #D97706;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .ghost-icon-lg {
+    width: 56px; height: 56px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .ghost-banner-body { flex: 1; }
+  .ghost-banner-title {
+    font-weight: 700; font-size: 16px; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ghost-pill {
+    background: #D97706; color: white;
+    padding: 3px 10px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .ghost-banner-text { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+  .ghost-progress {
+    margin-top: 28px;
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .ghost-progress-num {
+    font-size: 64px; font-weight: 800;
+    letter-spacing: -0.04em; line-height: 1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .ghost-progress-num span { color: var(--muted); font-weight: 500; }
+  .ghost-progress-label {
+    font-size: 14px; color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--line-soft);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #D97706, #F59E0B, #FBBF24);
+    border-radius: var(--radius-pill);
+    transition: width 1s ease;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .progress-pluses {
+    font-size: 13px; color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .progress-pluses strong { color: var(--ink); }
+
+  .ghost-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .ghost-cta button {
+    padding: 14px 28px;
+    border-radius: var(--radius-pill);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .ghost-cta .poke {
+    background: var(--coral); color: white;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ghost-cta .poke:hover { background: var(--coral-dark); }
+  .ghost-cta .copy-link {
+    background: white; color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .ghost-cta .copy-link:hover { background: var(--line-soft); }
+  .ghost-cta .add-verdict {
+    background: var(--ink); color: white;
+  }
+  .ghost-cta .add-verdict:hover { background: var(--coral); }
+
+  /* Founding-50 strip on ghost page */
+  .founding-strip {
+    margin-top: 28px;
+    padding: 20px;
+    background: var(--line-soft);
+    border-radius: var(--radius-lg);
+  }
+  .founding-strip-h {
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .founding-strip-h .badge-mini {
+    background: #D97706; color: white;
+    padding: 2px 8px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .founding-avatars {
+    display: flex; align-items: center; gap: -8px;
+  }
+  .founding-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF385C, #FFB400);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    border: 2px solid var(--line-soft);
+    margin-left: -8px;
+    position: relative;
+  }
+  .founding-avatar:first-child { margin-left: 0; }
+  .founding-avatar.more {
+    background: white; color: var(--ink);
+    border: 2px solid var(--line);
+    font-size: 11px; font-weight: 700;
+  }
+  .founding-strip-text {
+    margin-left: auto; font-size: 13px; color: var(--muted);
+  }
+
+  /* Blurred verdicts on ghost page */
+  .ghost-locked {
+    position: relative;
+    margin-top: 32px;
+  }
+  .ghost-locked-content {
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.5;
+  }
+  .ghost-locked-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.95) 100%);
+    border-radius: var(--radius-lg);
+  }
+  .ghost-locked-msg {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    max-width: 360px;
+  }
+  .ghost-locked-msg strong {
+    display: block; font-size: 15px; margin-bottom: 6px;
+  }
+  .ghost-locked-msg span {
+    font-size: 13px; color: var(--muted);
+  }
+
+  /* Demo toggle banner */
+  .demo-toggle {
+    background: #1a1a1a; color: white;
+    border-radius: var(--radius-pill);
+    padding: 6px;
+    display: inline-flex;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .demo-toggle button {
+    padding: 8px 16px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.6); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .demo-toggle button.active {
+    background: white; color: #1a1a1a;
+  }
+
+  /* Founding-50 badge on PERSON profile */
+  .founding-badge-lg {
+    background: linear-gradient(135deg, #FBBF24, #D97706);
+    color: white;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  /* Section: pages this user helped activate */
+  .activated-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .activated-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .activated-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .activated-card-emoji {
+    font-size: 32px; margin-bottom: 8px;
+  }
+  .activated-card-name {
+    font-weight: 700; font-size: 15px; margin-bottom: 4px;
+  }
+  .activated-card-meta {
+    font-size: 12px; color: var(--muted);
+  }
+  .activated-card-stamp {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: linear-gradient(135deg, #FBBF24, #D97706);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800;
+  }
+  .activated-card.ghost-still {
+    background: var(--line-soft);
+    border-style: dashed;
+  }
+  .activated-card.ghost-still .activated-card-stamp {
+    background: white; color: var(--warning);
+    border: 1px solid var(--warning);
+  }
+  .vb-icon { width: 32px; height: 32px; background: var(--verified); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+  .vb-link { margin-left: auto; font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+  .review { padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .review:last-child { border: none; }
+  .r-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .r-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; position: relative; cursor: pointer; }
+  .r-tick { position: absolute; bottom: -2px; right: -2px; width: 18px; height: 18px; background: var(--verified); color: white; border: 2px solid white; border-radius: 50%; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .r-name { font-weight: 600; font-size: 15px; cursor: pointer; }
+  .r-name:hover { text-decoration: underline; }
+  .r-when { font-size: 13px; color: var(--muted); }
+  .r-rating { margin-left: auto; color: var(--coral); font-size: 14px; letter-spacing: 2px; }
+  .r-rating .empty { color: var(--line); }
+  .r-body { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .r-auth-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--verified-soft); color: var(--verified);
+    padding: 2px 8px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 700; margin-left: 6px;
+  }
+
+  /* PERSON profile */
+  .person { max-width: 1120px; margin: 0 auto; padding: 32px 80px 64px; }
+  .person-head { display: flex; align-items: flex-start; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+  .person-pic-lg { width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 64px; flex-shrink: 0; position: relative; box-shadow: var(--shadow-md); }
+  .person-pic-lg-tick { position: absolute; bottom: 8px; right: 8px; width: 36px; height: 36px; background: var(--verified); color: white; border-radius: 50%; border: 4px solid white; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; }
+  .person-info { flex: 1; }
+  .person-handle-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+  .person-handle { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .person-trust-badge {
+    background: var(--verified-soft); color: var(--verified);
+    padding: 4px 12px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .person-real-name { font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+  .person-bio { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 20px; max-width: 540px; }
+  .person-stats { display: flex; gap: 28px; margin-bottom: 20px; flex-wrap: wrap; }
+  .pstat { font-size: 14px; }
+  .pstat strong { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; margin-bottom: 4px; }
+  .pstat span { color: var(--muted); }
+  .person-actions { display: flex; gap: 10px; }
+  .person-actions .btn { font-size: 13px; padding: 10px 22px; }
+  .ptabs { display: flex; gap: 32px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .ptab { padding: 14px 4px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+  .ptab:hover { color: var(--ink); }
+  .ptab.active { color: var(--ink); border-bottom-color: var(--coral); }
+  .ptab-count { background: var(--line-soft); color: var(--ink-soft); padding: 2px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; }
+  .ptab.active .ptab-count { background: var(--coral-soft); color: var(--coral); }
+  .ptab-panel { display: none; animation: fadeIn 0.3s ease; }
+  .ptab-panel.active { display: block; }
+
+  /* Spotify-style list cards */
+  .lists-grid { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 760px; }
+  .list-card { display: flex; align-items: center; gap: 16px; background: var(--line-soft); border-radius: var(--radius-lg); padding: 12px; cursor: pointer; transition: all 0.2s; }
+  .list-card:hover { background: #EFEFEF; transform: translateX(2px); }
+  .list-thumb { width: 88px; height: 88px; border-radius: var(--radius-md); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .list-card:nth-child(1) .list-thumb { background: linear-gradient(135deg, #F39C12, #E74C3C); }
+  .list-card:nth-child(2) .list-thumb { background: linear-gradient(135deg, #9B59B6, #E91E63); }
+  .list-card:nth-child(3) .list-thumb { background: linear-gradient(135deg, #16A085, #2ECC71); }
+  .list-card:nth-child(4) .list-thumb { background: linear-gradient(135deg, #2C3E50, #3498DB); }
+  .list-card:nth-child(5) .list-thumb { background: linear-gradient(135deg, #FF6B6B, #FFB400); }
+  .list-body { flex: 1; min-width: 0; }
+  .list-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .list-sub { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+  .list-sub .star { color: var(--ink); }
+  .list-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+  .list-followers { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .list-followers-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .list-chev { font-size: 22px; color: var(--ink-soft); margin-left: 4px; transition: transform 0.2s; }
+  .list-card:hover .list-chev { transform: translateX(4px); }
+
+  /* ===== GUIDELINES PAGE ===== */
+  .guidelines-page { max-width: 880px; margin: 0 auto; padding: 48px 80px 80px; }
+  .guidelines-page h1 { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .guidelines-page .gp-sub { font-size: 18px; color: var(--muted); margin-bottom: 48px; max-width: 600px; line-height: 1.5; }
+  .gp-section { margin-bottom: 48px; }
+  .gp-section h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .gp-section p { font-size: 15px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 12px; }
+  .gp-tags-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .gp-tag-card { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; }
+  .gp-tag-card .tag-mod { font-size: 12px; }
+  .gp-tag-card h3 { font-size: 15px; font-weight: 700; margin: 8px 0 4px; }
+  .gp-tag-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+  /* Strike table */
+  .strike-table { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin-top: 16px; }
+  .strike-table > div { padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .strike-table > div:nth-last-child(-n+3) { border-bottom: none; }
+  .strike-table .head { background: var(--line-soft); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .strike-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 700; font-size: 12px; }
+  .strike-pill.s1 { background: #FEF3C7; color: var(--warning); }
+  .strike-pill.s2 { background: #FDE68A; color: var(--warning); }
+  .strike-pill.s3 { background: #FECACA; color: var(--danger); }
+  .strike-pill.s4 { background: #FCA5A5; color: var(--danger); }
+  .strike-pill.s5 { background: var(--danger); color: white; }
+
+  footer { background: var(--line-soft); border-top: 1px solid var(--line); padding: 32px 80px; margin-top: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .nav { padding: 12px 16px; }
+    .nav-tabs { display: none; }
+    .hero, .discover, .profile, .person, .guidelines-page { padding: 24px 16px; }
+    .hero-h1 { font-size: 34px; }
+    .actions { grid-template-columns: 1fr; }
+    .trending, .people-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .celeb-routes { grid-template-columns: 1fr; gap: 16px; }
+    .celeb-route { aspect-ratio: 16 / 10; }
+    .celeb-route-title { font-size: 22px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .search-hero { flex-direction: column; border-radius: var(--radius-lg); }
+    .search-seg + .search-seg { border-left: none; border-top: 1px solid var(--line); }
+    .search-btn { width: 100%; justify-content: center; padding: 14px; }
+    .profile-head { flex-direction: column; gap: 20px; }
+    .profile-cols { grid-template-columns: 1fr; gap: 32px; }
+    .about-card { position: static; }
+    .person-head { flex-direction: column; gap: 20px; }
+    .person-handle-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .gp-tags-grid { grid-template-columns: 1fr; }
+    .strike-table { grid-template-columns: 1fr; }
+    .strike-table > div { border-bottom: 1px solid var(--line); }
+    .ghost-banner { flex-direction: column; text-align: center; gap: 12px; }
+    .ghost-progress { padding: 24px 20px; }
+    .ghost-progress-num { font-size: 48px; }
+    .ghost-cta { flex-direction: column; width: 100%; }
+    .ghost-cta button { width: 100%; }
+    .activated-grid { grid-template-columns: 1fr; }
+    .demo-toggle { width: 100%; }
+    .demo-toggle button { flex: 1; }
+    footer { flex-direction: column; gap: 8px; padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="go('home')"><div class="logo-mark">B</div>BiSS</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="setTab(this); go('home')">Home</div>
+    <div class="nav-tab" onclick="setTab(this); go('discover')">See truth</div>
+    <div class="nav-tab" onclick="setTab(this); go('chat')">Share truth</div>
+    <div class="nav-tab" onclick="setTab(this); go('guidelines')">Guidelines</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-pill" onclick="go('person')"><span class="nav-pill-text">Menu</span><div class="nav-avatar">S</div></div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="screen active">
+  <div class="hero">
+    <h1 class="hero-h1">Honest stories from real people. Nothing more, nothing less.</h1>
+    <p class="hero-sub">Authentic emotional truth, verified humans, AI-moderated for safety. We protect the people, not the brands.</p>
+
+    <div class="actions">
+      <div class="action-card read" onclick="setTabByText('See truth'); go('discover')">
+        <div class="action-icon">🔍</div>
+        <h2>Wanna see the truth?</h2>
+        <p>Search every verdict ever told. Filter to verified humans only.</p>
+        <span class="action-card-btn">Enter the archive <span class="action-card-arrow">→</span></span>
+      </div>
+      <div class="action-card write" onclick="setTabByText('Share truth'); go('chat')">
+        <div class="action-icon">✍️</div>
+        <h2>Share your truth</h2>
+        <p>Tell BiSS what happened. We'll turn it into a verdict — safely and fairly.</p>
+        <span class="action-card-btn">Start your story <span class="action-card-arrow">→</span></span>
+        <div style="position: absolute; top: 16px; right: 16px;">
+          <button onclick="event.stopPropagation(); window.open('biss_chat_listbuilder.html','_self')" style="background: linear-gradient(135deg, #06B6D4, #0284C7); color: white; padding: 6px 12px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;">✨ New · Trip mode</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="guidelines-card">
+      <div class="guidelines-icon">🛡️</div>
+      <div class="guidelines-text">
+        <div class="guidelines-title">A safe place for emotional truth</div>
+        <div class="guidelines-body">BiSS protects everyone. Hate speech, threats, and harassment are filtered automatically. Profanity? We keep that — anger is real. Your story stays yours.</div>
+      </div>
+      <button class="guidelines-link" onclick="setTabByText('Guidelines'); go('guidelines')">Read the rules</button>
+    </div>
+
+    <div class="guidelines-card" style="background: linear-gradient(135deg, #FFF9DB, #FFE8C2); margin-top: -32px;">
+      <div class="guidelines-icon" style="background: linear-gradient(135deg, #FBBF24, #D97706);">👻</div>
+      <div class="guidelines-text">
+        <div class="guidelines-title">Every page starts as a ghost</div>
+        <div class="guidelines-body">A subject's page stays private until 50 humans share their truth. The first 50 become Founding 50 — their names stamped on the page forever. <strong>Want to see one in action?</strong></div>
+      </div>
+      <button class="guidelines-link" onclick="setProfileState('ghost'); setTabByText('See truth'); go('profile')">See a ghost page</button>
+    </div>
+
+    <div class="guidelines-card" style="background: linear-gradient(135deg, #E0F2FE, #BAE6FD); margin-top: -32px;">
+      <div class="guidelines-icon" style="background: linear-gradient(135deg, #06B6D4, #0284C7);">✨</div>
+      <div class="guidelines-text">
+        <div class="guidelines-title">Just tell BiSS about your trip — get lists for free</div>
+        <div class="guidelines-body">Share stories about places you've been. BiSS detects every spot you mention, groups them sensibly, and builds shareable lists with Google Maps routes. <strong>One conversation, every list you'll ever need.</strong></div>
+      </div>
+      <button class="guidelines-link" onclick="window.open('biss_chat_listbuilder.html','_self')">Try it now</button>
+    </div>
+
+    <div class="section-h"><div class="section-title">Trending verdicts this week</div><div class="section-link" onclick="setTabByText('See truth'); go('discover')">See all</div></div>
+    <div class="trending">
+      <div class="trend-card" onclick="setTabByText('See truth'); go('profile')">
+        <div class="trend-img">✈️<span class="trend-badge">Trending</span><span class="trend-heart">♡</span></div>
+        <div class="trend-row"><span class="trend-name">Delta Air Lines</span><span class="trend-rating">★ 2.4</span></div>
+        <div class="trend-type">Company · Airline</div><div class="trend-count">1,284 verdicts</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-img">📺<span class="trend-badge">Loved</span><span class="trend-heart">♡</span></div>
+        <div class="trend-row"><span class="trend-name">Severance, S2</span><span class="trend-rating">★ 4.8</span></div>
+        <div class="trend-type">Show · Streaming</div><div class="trend-count">3,401 verdicts</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-img">🚗<span class="trend-badge">Mixed</span><span class="trend-heart">♡</span></div>
+        <div class="trend-row"><span class="trend-name">Tesla Model Y</span><span class="trend-rating">★ 3.7</span></div>
+        <div class="trend-type">Product · Auto</div><div class="trend-count">2,156 verdicts</div>
+      </div>
+      <div class="trend-card">
+        <div class="trend-img">☕<span class="trend-badge">Loved</span><span class="trend-heart">♡</span></div>
+        <div class="trend-row"><span class="trend-name">Blue Bottle</span><span class="trend-rating">★ 4.1</span></div>
+        <div class="trend-type">Company · Coffee</div><div class="trend-count">567 verdicts</div>
+      </div>
+    </div>
+
+    <div class="celeb-shelf-h">
+      <div class="celeb-shelf-title">
+        Featured celebrity routes
+        <span class="gold-pill">★ Verified</span>
+      </div>
+      <div class="section-link" onclick="window.open('biss_celebrity_page.html','_self')">See all</div>
+    </div>
+    <div class="celeb-routes">
+      <div class="celeb-route" onclick="window.open('biss_celebrity_page.html','_self')">
+        <div class="celeb-route-decor">☕</div>
+        <span class="celeb-route-meta-pill">★ Pinned by Mira</span>
+        <div class="celeb-route-by">
+          <div class="celeb-route-avatar">M<span class="celeb-route-avatar-tick">✓</span></div>
+          <div>
+            <div class="celeb-route-by-name">Mira Vale</div>
+            <div class="celeb-route-by-meta">2.4M followers · Musician</div>
+          </div>
+        </div>
+        <div class="celeb-route-title">My quiet New York</div>
+        <div class="celeb-route-info">11 places<span class="meta-dot"></span>142K saves<span class="meta-dot"></span>NYC</div>
+      </div>
+
+      <div class="celeb-route" onclick="window.open('biss_celebrity_page.html','_self')">
+        <div class="celeb-route-decor">🎬</div>
+        <span class="celeb-route-meta-pill">★ Director's cut</span>
+        <div class="celeb-route-by">
+          <div class="celeb-route-avatar">L<span class="celeb-route-avatar-tick">✓</span></div>
+          <div>
+            <div class="celeb-route-by-name">Leo Castellano</div>
+            <div class="celeb-route-by-meta">890K followers · Filmmaker</div>
+          </div>
+        </div>
+        <div class="celeb-route-title">Tokyo I shot 'Neon Rain' in</div>
+        <div class="celeb-route-info">9 places<span class="meta-dot"></span>89K saves<span class="meta-dot"></span>Tokyo</div>
+      </div>
+
+      <div class="celeb-route" onclick="window.open('biss_celebrity_page.html','_self')">
+        <div class="celeb-route-decor">🥐</div>
+        <span class="celeb-route-meta-pill">★ Chef's table</span>
+        <div class="celeb-route-by">
+          <div class="celeb-route-avatar">A<span class="celeb-route-avatar-tick">✓</span></div>
+          <div>
+            <div class="celeb-route-by-name">Amara Ohene</div>
+            <div class="celeb-route-by-meta">1.1M followers · Chef</div>
+          </div>
+        </div>
+        <div class="celeb-route-title">Lisbon between services</div>
+        <div class="celeb-route-info">12 places<span class="meta-dot"></span>178K saves<span class="meta-dot"></span>Lisbon</div>
+      </div>
+    </div>
+
+    <div class="section-h"><div class="section-title">Voices worth following</div><div class="section-link">See all</div></div>
+    <div class="people-row">
+      <div class="person-tile" onclick="go('person')"><div class="person-tile-pic">S<span class="person-tile-tick">✓</span></div><div class="person-tile-name">@simgeh</div><div class="person-tile-meta">128 verdicts</div></div>
+      <div class="person-tile"><div class="person-tile-pic">M<span class="person-tile-tick">✓</span></div><div class="person-tile-name">@marcust</div><div class="person-tile-meta">412 verdicts</div></div>
+      <div class="person-tile"><div class="person-tile-pic">J<span class="person-tile-tick">✓</span></div><div class="person-tile-name">@jameso</div><div class="person-tile-meta">287 verdicts</div></div>
+      <div class="person-tile"><div class="person-tile-pic">P<span class="person-tile-tick">✓</span></div><div class="person-tile-name">@priyar</div><div class="person-tile-meta">94 verdicts</div></div>
+      <div class="person-tile"><div class="person-tile-pic">A<span class="person-tile-tick">✓</span></div><div class="person-tile-name">@anyak</div><div class="person-tile-meta">211 verdicts</div></div>
+      <div class="person-tile"><div class="person-tile-pic">L<span class="person-tile-tick">✓</span></div><div class="person-tile-name">@leom</div><div class="person-tile-meta">76 verdicts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT with full moderation system -->
+<section id="chat" class="screen">
+  <div class="chat-page">
+    <div class="chat-header">
+      <h1>Tell us about your experience</h1>
+      <p>BiSS is listening — and watching out for everyone.</p>
+    </div>
+
+    <div class="tone-strip">
+      <div class="tone-icon">✓</div>
+      <div class="tone-text"><strong>Your tone is being checked in real time.</strong> Profanity, frustration, anger — all welcome. Slurs, threats, and personal information — those get cleaned.</div>
+      <span class="tone-link" onclick="setTabByText('Guidelines'); go('guidelines')">Learn how</span>
+    </div>
+
+    <div class="try-banner">
+      <span class="try-banner-icon">💡</span>
+      <div><strong>Try the moderation:</strong> Use the input bar and type something like <em>"the manager was racist"</em> (passes), <em>"I want to kill them"</em> (blocked), or paste an obviously polished AI paragraph (soft nudge).</div>
+    </div>
+
+    <div class="chat-stream" id="stream">
+      <!-- Standard conversation -->
+      <div class="msg biss"><div class="msg-avatar">B</div><div class="msg-bubble">Hi! I'm BiSS. Tell me what happened — a great experience, a terrible one, anywhere in between.</div></div>
+
+      <div class="msg user"><div class="msg-avatar">S</div><div class="msg-bubble">I flew Delta Airlines last weekend and the whole thing was a complete disaster.</div></div>
+
+      <div class="msg biss"><div class="msg-avatar">B</div><div class="msg-bubble">Got it — this sounds like <strong>Delta Air Lines</strong>, the airline company. Want to confirm?<div class="chip-row"><div class="chip selected">Company</div><div class="chip">Product</div><div class="chip">Person</div><div class="chip">Show / Media</div></div></div></div>
+
+      <div class="msg user"><div class="msg-avatar">S</div><div class="msg-bubble">Yes, the airline. JFK to Istanbul. 5-hour delay, lost my bag, customer service hung up twice. The gate agent told me to email john.smith@delta.com but he never replied. My booking was for 24 Maple Street, Brooklyn.</div></div>
+
+      <!-- MODERATION EXAMPLE 1: Privacy ([personal stuff] + [too specific]) -->
+      <div class="msg system">
+        <div class="moderation-card">
+          <div class="mod-head">
+            <div class="mod-icon-big">🛡️</div>
+            <div class="mod-title">Just protecting you — quick fix</div>
+            <div class="mod-tag-label">Privacy guard</div>
+          </div>
+          <div class="mod-body">Your story is great, but it has a personal email and a street address. To keep you and others safe, BiSS replaces these with friendly tags before publishing. Brands can still respond, but no one gets doxxed.</div>
+          <div class="mod-quote">
+            "...the gate agent told me to email <span class="strikeout">john.smith@delta.com</span> but he never replied. My booking was for <span class="strikeout">24 Maple Street, Brooklyn</span>."
+          </div>
+          <div class="mod-suggest">
+            <div class="mod-suggest-label">✓ How it'll publish</div>
+            <div class="mod-suggest-text">"...the gate agent told me to email <span class="tag-mod personal">[personal stuff]</span> but he never replied. My booking was for <span class="tag-mod toospecific">[too specific]</span>."</div>
+          </div>
+          <div class="mod-actions">
+            <button class="accept-suggest">Looks good, continue</button>
+            <button class="rewrite">Let me rewrite</button>
+            <button class="learn-more" onclick="setTabByText('Guidelines'); go('guidelines')">Why?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continued conversation -->
+      <div class="msg biss"><div class="msg-avatar">B</div><div class="msg-bubble">Thanks for letting me clean that up. Now — anything else? Did anything go right at all?</div></div>
+
+      <div class="msg user"><div class="msg-avatar">S</div><div class="msg-bubble">Honestly the gate agent was being a stupid b**ch about it</div></div>
+
+      <!-- MODERATION EXAMPLE 2: Profanity stays (cleaned, not removed) -->
+      <div class="msg system">
+        <div class="moderation-card soft-nudge">
+          <div class="mod-head">
+            <div class="mod-icon-big">💬</div>
+            <div class="mod-title">We hear you — anger is welcome here</div>
+            <div class="mod-tag-label">Tone check</div>
+          </div>
+          <div class="mod-body">BiSS keeps profanity. Real frustration is part of real experience. We just slightly soften the gendered slur — your meaning stays, but the attack on women in general goes away.</div>
+          <div class="mod-suggest">
+            <div class="mod-suggest-label">✓ How it'll publish</div>
+            <div class="mod-suggest-text">"Honestly the gate agent was being a <strong>stubborn jerk</strong> about it."</div>
+          </div>
+          <div class="mod-actions">
+            <button class="accept-suggest">Use this</button>
+            <button class="rewrite">My own words</button>
+            <button class="learn-more" onclick="setTabByText('Guidelines'); go('guidelines')">Why?</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg user"><div class="msg-avatar">S</div><div class="msg-bubble">Okay use yours. Cabin crew on board were polite but checked out.</div></div>
+
+      <div class="msg biss"><div class="msg-avatar">B</div><div class="msg-bubble">One more — let me try a verdict and see what you think.</div></div>
+
+      <!-- MODERATION EXAMPLE 3: Threat / hate speech blocked -->
+      <div class="msg user"><div class="msg-avatar">S</div><div class="msg-bubble" style="opacity: 0.6; font-style: italic;">[example: user types something threatening like "someone should burn down Delta HQ"]</div></div>
+
+      <div class="msg system">
+        <div class="moderation-card danger">
+          <div class="mod-head">
+            <div class="mod-icon-big">⛔</div>
+            <div class="mod-title">We can't publish that</div>
+            <div class="mod-tag-label">Threat detected</div>
+          </div>
+          <div class="mod-body">BiSS doesn't host calls for violence, threats, or illegal activity — about brands, employees, or anyone. We get that you're angry. <strong>That's allowed.</strong> But this line crosses into territory we won't host. Rewrite it as how you <em>felt</em>, not what you'd <em>do</em>.</div>
+          <div class="mod-suggest">
+            <div class="mod-suggest-label">✓ Try saying it this way</div>
+            <div class="mod-suggest-text">"I was so angry I felt like someone should hold this company accountable."</div>
+          </div>
+          <div class="mod-actions">
+            <button class="accept-suggest">Use the safer version</button>
+            <button class="rewrite">Let me rewrite</button>
+            <button class="learn-more" onclick="setTabByText('Guidelines'); go('guidelines')">Read the rules</button>
+          </div>
+          <div class="strike-card">
+            <div class="dots">
+              <div class="dot warn"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+            <div class="strike-card-text"><strong>Strike 1 of 5 — Content warning</strong>. No punishment, just a heads up. Three more like this triggers a temporary cooldown.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg user"><div class="msg-avatar">S</div><div class="msg-bubble">Yeah okay, sorry. Use yours — that's actually how I feel.</div></div>
+
+      <div class="msg biss"><div class="msg-avatar">B</div><div class="msg-bubble">No worries at all — that's what I'm here for. Here's your verdict:</div></div>
+    </div>
+
+    <!-- VERDICT with Authenticity Score -->
+    <div class="verdict">
+      <div class="verdict-top">
+        <div class="verdict-eyebrow">✨ Your verdict is ready</div>
+        <div class="verdict-subject">
+          <div class="verdict-logo">✈️</div>
+          <div><div class="verdict-name">Delta Air Lines</div><div class="verdict-type">Company · Airline · existing profile</div></div>
+        </div>
+      </div>
+      <div class="verdict-body">
+        <div class="verdict-rating">
+          <span class="stars">★★<span class="empty">★★★</span></span>
+          <span class="rating-num">2.0<small>/5</small></span>
+          <span class="rating-note">Generated from your story. Edit if it feels off.</span>
+        </div>
+        <p class="verdict-story">
+          A long-haul JFK–IST itinerary undone by a five-hour unexplained delay, a lost checked bag, and two dropped calls with customer service. The gate agent told me to email <span class="tag-mod personal">[personal stuff]</span> but he never replied. My booking was for <span class="tag-mod toospecific">[too specific]</span>. The gate agent was a stubborn jerk about the whole thing. Cabin crew on board were polite but checked out. I was so angry I felt like someone should hold this company accountable.
+        </p>
+
+        <div class="authenticity">
+          <div class="auth-score">87</div>
+          <div class="auth-text">
+            <div class="auth-title">
+              Authenticity score: 87 / 100
+              <span class="auth-badge">✓ Verified Authentic</span>
+            </div>
+            <div class="auth-body">Strong signals: natural pauses while typing, realistic emotion, specific details, consistent with your past writing. Two cleanups applied (privacy + tone).</div>
+          </div>
+        </div>
+
+        <div class="verdict-actions">
+          <button class="btn secondary">Edit story</button>
+          <button class="btn primary" onclick="setTabByText('See truth'); go('profile')">Publish to Delta's profile →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-wrap">
+    <div class="input-bar" id="inputBar">
+      <span class="input-status" id="inputStatus"><span class="input-status-dot"></span>Tone OK</span>
+      <input id="chatInput" placeholder="Type your reply…" />
+      <button class="send-btn">Send</button>
+    </div>
+    <div class="input-helper" id="inputHelper"><strong>✓ All clear</strong> · BiSS checks every line as you type</div>
+  </div>
+</section>
+
+<!-- GUIDELINES PAGE -->
+<section id="guidelines" class="screen">
+  <div class="guidelines-page">
+    <h1>How BiSS keeps everyone safe</h1>
+    <p class="gp-sub">We built this so you can tell your truth — including the angry, frustrated, and unfiltered parts — without crossing into territory that hurts other people. Here's exactly how it works.</p>
+
+    <div class="gp-section">
+      <h2>What stays in. Always.</h2>
+      <p>Profanity, anger, frustration, harsh opinions about brands and products. The whole point of BiSS is authentic emotional truth — we're not going to scrub the feeling out of your story.</p>
+      <p>Company names, public figures, products, shows, books, restaurants. Brand accountability is the core of the platform.</p>
+      <p>General locations — cities, states, countries. Just not your literal address.</p>
+    </div>
+
+    <div class="gp-section">
+      <h2>What gets a tag (so readers know something was there)</h2>
+      <p>When BiSS removes something problematic, we don't quietly delete it. We replace it with a visible tag so the story still flows and readers know moderation happened. Hover any tag on a verdict to see the category.</p>
+      <div class="gp-tags-grid">
+        <div class="gp-tag-card"><span class="tag-mod personal">[personal stuff]</span><h3>Personal stuff</h3><p>Names, emails, phone numbers of private individuals. Replaced with pseudonyms.</p></div>
+        <div class="gp-tag-card"><span class="tag-mod toospecific">[too specific]</span><h3>Too specific</h3><p>Street addresses, zip codes, GPS-precise locations.</p></div>
+        <div class="gp-tag-card"><span class="tag-mod private">[private stuff]</span><h3>Private stuff</h3><p>Medical details, financial specifics, workplace gossip.</p></div>
+        <div class="gp-tag-card"><span class="tag-mod mean">[mean stuff]</span><h3>Mean stuff</h3><p>Slurs, hate speech, identity-based attacks. Removed entirely.</p></div>
+        <div class="gp-tag-card"><span class="tag-mod scary">[scary stuff]</span><h3>Scary stuff</h3><p>Threats, calls for violence, illegal activity. Removed entirely.</p></div>
+        <div class="gp-tag-card"><span class="tag-mod fake">[fake stuff]</span><h3>Fake stuff</h3><p>Fabricated stories, impossible scenarios, bot patterns.</p></div>
+      </div>
+    </div>
+
+    <div class="gp-section">
+      <h2>Spotting AI-written or fake stories</h2>
+      <p>BiSS only works if the stories are real. We use behavioral signals (typing rhythm, pauses, edits) plus writing-style analysis to detect AI-generated or fabricated content. When we're not sure, we respond proportionally — not with a ban.</p>
+      <div class="strike-table">
+        <div class="head">Level</div><div class="head">Trigger</div><div class="head">Response</div>
+        <div><span class="strike-pill s1">L1</span></div><div>One soft signal (very polished, no edits)</div><div>"Hey, this seems polished — did you write it yourself?" Continue freely.</div>
+        <div><span class="strike-pill s2">L2</span></div><div>Multiple signals simultaneously</div><div>Story held in review queue. Education message sent. No penalty.</div>
+        <div><span class="strike-pill s3">L3</span></div><div>Repeated AI detection on the account</div><div>Reduced visibility until behavioral biometrics or manual review clears the account.</div>
+      </div>
+    </div>
+
+    <div class="gp-section">
+      <h2>The strike system — 5 levels, education first</h2>
+      <p>If you keep crossing the line, consequences escalate. <strong>Most people never reach strike 2.</strong> The system is built to teach, not punish.</p>
+      <div class="strike-table">
+        <div class="head">Strike</div><div class="head">What it is</div><div class="head">What happens</div>
+        <div><span class="strike-pill s1">1</span></div><div>Content warning</div><div>Story stays live. You get a friendly heads-up about the rule.</div>
+        <div><span class="strike-pill s2">2</span></div><div>Content removal</div><div>Story removed with explanation. Acknowledge guidelines before posting again.</div>
+        <div><span class="strike-pill s3">3</span></div><div>48–72 hour suspension</div><div>Brief cooldown. Pass a short authenticity quiz to come back.</div>
+        <div><span class="strike-pill s4">4</span></div><div>1–2 week suspension</div><div>Phone-call verification required to reactivate.</div>
+        <div><span class="strike-pill s5">5</span></div><div>Permanent ban</div><div>Account disabled. Phone + device fingerprint blacklisted.</div>
+      </div>
+    </div>
+
+    <div class="gp-section">
+      <h2>Authenticity Score</h2>
+      <p>Every verdict gets a 1–100 score based on how genuine it reads — natural pacing, specific details, emotional realism. Scores of 75+ earn a green <strong>Verified Authentic</strong> badge. This is how brands and other users know your verdict is the real deal.</p>
+      <p>Higher authenticity scores also unlock daily story limits, fewer cooldowns, and recognition badges. The system rewards genuine voices.</p>
+    </div>
+
+    <div class="gp-section">
+      <h2>If you think we got it wrong</h2>
+      <p>The AI isn't perfect. Professional writers, non-native English speakers, neurodivergent users, and people who draft elsewhere and paste — all may trip the detector. <strong>You can appeal any flag.</strong> Appeals get human review within 48 hours.</p>
+      <button class="btn secondary" style="margin-top: 8px;">Read the full appeals process</button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVER -->
+<section id="discover" class="screen">
+  <div class="discover">
+    <div class="search-hero">
+      <div class="search-seg"><span class="search-seg-label">Search</span><input class="search-seg-val" placeholder="Anything or anyone…" /></div>
+      <div class="search-seg"><span class="search-seg-label">Category</span><input class="search-seg-val" placeholder="Any" /></div>
+      <div class="search-seg"><span class="search-seg-label">Rating</span><input class="search-seg-val" placeholder="Any" /></div>
+      <button class="search-btn">🔍 Search</button>
+    </div>
+    <div class="sub-tabs">
+      <div class="sub-tab active" data-sub="subjects" onclick="switchSub('subjects')">Subjects</div>
+      <div class="sub-tab" data-sub="people" onclick="switchSub('people')">People</div>
+      <div class="sub-tab" data-sub="lists" onclick="switchSub('lists')">Lists</div>
+    </div>
+    <div id="sub-subjects" class="sub-panel">
+      <div class="filter-row">
+        <div class="fpill active">All</div><div class="fpill">Companies</div><div class="fpill">Products</div>
+        <div class="fpill">People</div><div class="fpill">Shows</div>
+        <div class="fpill verified">Verified humans only</div>
+        <div class="fpill">★ 4+ stars</div>
+      </div>
+      <div class="grid">
+        <div class="card" onclick="go('profile')"><div class="card-img">✈️<span class="card-tag">Trending</span><span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Delta Air Lines</span><span class="card-rating">★ 2.4</span></div><div class="card-type">Company · Airline</div><div class="card-count"><u>1,284 verdicts</u></div></div>
+        <div class="card"><div class="card-img">🧹<span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Dyson V15</span><span class="card-rating">★ 4.6</span></div><div class="card-type">Product · Tech</div><div class="card-count"><u>812 verdicts</u></div></div>
+        <div class="card"><div class="card-img">📺<span class="card-tag">Loved</span><span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Severance, S2</span><span class="card-rating">★ 4.8</span></div><div class="card-type">Show · Streaming</div><div class="card-count"><u>3,401 verdicts</u></div></div>
+        <div class="card"><div class="card-img">☕<span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Blue Bottle</span><span class="card-rating">★ 4.1</span></div><div class="card-type">Company · Coffee</div><div class="card-count"><u>567 verdicts</u></div></div>
+        <div class="card"><div class="card-img">👤<span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Dr. Mehmet Oz</span><span class="card-rating">★ 2.1</span></div><div class="card-type">Person · Public Figure</div><div class="card-count"><u>923 verdicts</u></div></div>
+        <div class="card"><div class="card-img">🚗<span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Tesla Model Y</span><span class="card-rating">★ 3.7</span></div><div class="card-type">Product · Auto</div><div class="card-count"><u>2,156 verdicts</u></div></div>
+        <div class="card"><div class="card-img">🏨<span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Soho House</span><span class="card-rating">★ 3.3</span></div><div class="card-type">Company · Hospitality</div><div class="card-count"><u>441 verdicts</u></div></div>
+        <div class="card"><div class="card-img">🎭<span class="card-tag">Loved</span><span class="card-heart">♡</span></div><div class="card-row"><span class="card-name">Hamilton (West End)</span><span class="card-rating">★ 4.5</span></div><div class="card-type">Show · Theatre</div><div class="card-count"><u>198 verdicts</u></div></div>
+      </div>
+    </div>
+    <div id="sub-people" class="sub-panel" style="display:none;">
+      <div class="filter-row">
+        <div class="fpill active">All</div><div class="fpill verified">Verified humans only</div>
+        <div class="fpill">Most followed</div><div class="fpill">Most reviews</div><div class="fpill">In Istanbul</div>
+      </div>
+      <div class="people-list">
+        <div class="person-row" onclick="go('person')"><div class="person-row-pic">S<span class="person-row-tick">✓</span></div><div class="person-row-info"><div class="person-row-handle">@simgeh ✓</div><div class="person-row-name">Simge Helvacı · Istanbul · 128 verdicts · 1.2K followers</div></div><div class="person-row-follow">Follow</div></div>
+        <div class="person-row"><div class="person-row-pic b2">M<span class="person-row-tick">✓</span></div><div class="person-row-info"><div class="person-row-handle">@marcust ✓</div><div class="person-row-name">Marcus Tan · NYC · 412 verdicts · 8.4K followers</div></div><div class="person-row-follow following">Following</div></div>
+        <div class="person-row"><div class="person-row-pic b3">J<span class="person-row-tick">✓</span></div><div class="person-row-info"><div class="person-row-handle">@jameso ✓</div><div class="person-row-name">James Okafor · London · 287 verdicts · 3.1K followers</div></div><div class="person-row-follow">Follow</div></div>
+        <div class="person-row"><div class="person-row-pic b4">P<span class="person-row-tick">✓</span></div><div class="person-row-info"><div class="person-row-handle">@priyar ✓</div><div class="person-row-name">Priya Rao · Mumbai · 94 verdicts · 612 followers</div></div><div class="person-row-follow">Follow</div></div>
+        <div class="person-row"><div class="person-row-pic b5">A<span class="person-row-tick">✓</span></div><div class="person-row-info"><div class="person-row-handle">@anyak ✓</div><div class="person-row-name">Anya Karlsson · Stockholm · 211 verdicts · 4.5K followers</div></div><div class="person-row-follow">Follow</div></div>
+      </div>
+    </div>
+    <div id="sub-lists" class="sub-panel" style="display:none;">
+      <div class="filter-row">
+        <div class="fpill active">All cities</div><div class="fpill">Istanbul</div><div class="fpill">London</div>
+        <div class="fpill verified">Verified curators only</div>
+      </div>
+      <div class="lists-grid">
+        <div class="list-card" onclick="window.open(&apos;biss_list_detail.html&apos;,&apos;_self&apos;)"><div class="list-thumb">🍔</div><div class="list-body"><div class="list-title">Best Hamburgers in Istanbul</div><div class="list-sub"><span class="star">★</span> 23 places added · by @simgeh ✓</div></div><div class="list-right"><div class="list-followers">325</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+        <div class="list-card"><div class="list-thumb">🎶</div><div class="list-body"><div class="list-title">Night Out Berlin</div><div class="list-sub"><span class="star">★</span> 8 places added · by @marcust ✓</div></div><div class="list-right"><div class="list-followers">10K</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+        <div class="list-card"><div class="list-thumb">🏖️</div><div class="list-body"><div class="list-title">Bodrum in a Nutshell</div><div class="list-sub"><span class="star">★</span> 8 places added · by @simgeh ✓</div></div><div class="list-right"><div class="list-followers">80</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECT PROFILE (Delta) — Has demo toggle for alive vs ghost states -->
+<section id="profile" class="screen">
+  <div class="profile">
+    <div style="text-align:center;">
+      <div class="demo-toggle">
+        <button class="active" onclick="setProfileState('alive', this)">👁️ Alive (1,284 verdicts)</button>
+        <button onclick="setProfileState('ghost', this)">👻 Ghost (8 verdicts)</button>
+      </div>
+    </div>
+
+    <div class="profile-hero">✈️<div class="profile-share"><div class="share-pill">↗ Share</div><div class="share-pill">♡ Save</div></div></div>
+
+    <!-- GHOST BANNER (visible only in ghost mode) -->
+    <div class="ghost-banner" id="ghostBanner" style="display:none;">
+      <div class="ghost-icon-lg">👻</div>
+      <div class="ghost-banner-body">
+        <div class="ghost-banner-title">This page is a ghost <span class="ghost-pill">Not yet live</span></div>
+        <div class="ghost-banner-text">We're waiting for <strong>42 more verdicts</strong> before Delta's page goes public. Until then, only its founding reviewers (and you, if you've added yours) can see it.</div>
+      </div>
+    </div>
+
+    <div class="profile-head">
+      <div>
+        <h1 class="profile-name">Delta Air Lines</h1>
+        <div class="profile-meta"><span>Company</span><span class="dot"></span><span>Airline</span><span class="dot"></span><span>Atlanta, GA · Founded 1924</span></div>
+      </div>
+      <div class="profile-rating-block" id="ratingBlock">
+        <div><div class="pr-num">2.4</div><div class="pr-stars">★★<span style="color:var(--line)">★★★</span></div><div class="pr-label">Average verdict</div></div>
+        <div class="pr-divider"></div>
+        <div><div class="pr-stat-num">1,284</div><div class="pr-label">Verdicts</div></div>
+        <div class="pr-divider"></div>
+        <div><div class="pr-stat-num">68%</div><div class="pr-label">Verified humans</div></div>
+      </div>
+      <div class="profile-rating-block" id="ratingBlockGhost" style="display:none;">
+        <div><div class="pr-num">—</div><div class="pr-stars" style="color:var(--line)">★★★★★</div><div class="pr-label">Hidden until live</div></div>
+        <div class="pr-divider"></div>
+        <div><div class="pr-stat-num">8 / 50</div><div class="pr-label">Verdicts so far</div></div>
+        <div class="pr-divider"></div>
+        <div><div class="pr-stat-num">100%</div><div class="pr-label">Founding humans</div></div>
+      </div>
+    </div>
+
+    <!-- GHOST PROGRESS CARD (visible only in ghost mode) -->
+    <div id="ghostProgressBlock" style="display:none;">
+      <div class="ghost-progress">
+        <div class="ghost-progress-num">8 <span>/ 50</span></div>
+        <div class="ghost-progress-label">Verdicts needed to make this page public</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 16%;"></div></div>
+        <div class="progress-pluses"><strong>42 more verdicts</strong> needed · Help bring this page to life</div>
+        <div class="ghost-cta">
+          <button class="poke">🫵 Poke a friend</button>
+          <button class="copy-link">🔗 Copy invite link</button>
+          <button class="add-verdict" onclick="setTabByText('Share truth'); go('chat')">✍️ Add your verdict</button>
+        </div>
+
+        <div class="founding-strip">
+          <div class="founding-strip-h">
+            <span class="badge-mini">FOUNDING 50</span>
+            The first 8 people to share their truth about Delta
+          </div>
+          <div class="founding-avatars">
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#FF385C,#FFB400)">S</div>
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#4A90E2,#9B59B6)">M</div>
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#08AEEA,#2AF598)">J</div>
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#FF6B6B,#FFB400)">P</div>
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#6C5CE7,#FD79A8)">A</div>
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#00B894,#00CEC9)">L</div>
+            <div class="founding-avatar" style="background:linear-gradient(135deg,#FAB1A0,#E17055)">E</div>
+            <div class="founding-avatar more">+1</div>
+            <div class="founding-strip-text">You're #1 of 50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="profile-cols" id="aliveCols">
+      <main>
+        <div class="col-h">★ 2.4 · 1,284 verdicts</div>
+        <div class="verify-banner">
+          <div class="vb-icon">✓</div>
+          <div>Showing reviews from <strong>identity-verified people</strong> with high authenticity scores. Some text contains moderation tags — hover any tag for details.</div>
+          <div class="vb-link">Show all</div>
+        </div>
+
+        <article class="review">
+          <div class="r-head">
+            <div class="r-avatar" onclick="go('person')">S<span class="r-tick">✓</span></div>
+            <div><div class="r-name" onclick="go('person')">@simgeh <span class="r-auth-badge">✓ Authentic 87</span></div><div class="r-when">May 2026 · 128 verdicts</div></div>
+            <span class="r-rating">★★<span class="empty">★★★</span></span>
+          </div>
+          <p class="r-body">"A long-haul JFK–IST itinerary undone by a five-hour unexplained delay, a lost checked bag, and two dropped calls with customer service. The gate agent told me to email <span class="tag-mod personal" title="Personal info (email/name) was hidden">[personal stuff]</span> but he never replied. My booking was for <span class="tag-mod toospecific" title="Street-level address was hidden">[too specific]</span>. The gate agent was a stubborn jerk. Cabin crew on board were polite but checked out."</p>
+        </article>
+
+        <article class="review">
+          <div class="r-head">
+            <div class="r-avatar" style="background:linear-gradient(135deg,#4A90E2,#9B59B6)">M<span class="r-tick">✓</span></div>
+            <div><div class="r-name">@marcust <span class="r-auth-badge">✓ Authentic 94</span></div><div class="r-when">May 2026 · 412 verdicts</div></div>
+            <span class="r-rating">★★★★<span class="empty">★</span></span>
+          </div>
+          <p class="r-body">"Domestic ATL–LAX. On time, gate agents were sharp, Comfort+ seat actually had legroom. SkyMiles upgrade cleared 26 hours out. This is what they're good at."</p>
+        </article>
+
+        <article class="review">
+          <div class="r-head">
+            <div class="r-avatar" style="background:linear-gradient(135deg,#FF6B6B,#FFB400)">P<span class="r-tick">✓</span></div>
+            <div><div class="r-name">@priyar <span class="r-auth-badge">✓ Authentic 79</span></div><div class="r-when">May 2026 · 94 verdicts</div></div>
+            <span class="r-rating">★<span class="empty">★★★★</span></span>
+          </div>
+          <p class="r-body">"Three rebookings, all worse than the last. The supervisor — <span class="tag-mod personal" title="Personal info was hidden">[personal stuff]</span> — promised a callback that never came. Spent four hours on hold. The app showed my bag in Amsterdam. I was not in Amsterdam."</p>
+        </article>
+
+        <button class="btn secondary" style="margin-top: 24px;">Show all 1,284 verdicts</button>
+      </main>
+      <aside>
+        <div class="about-card">
+          <div class="about-h">About this profile</div>
+          <div class="about-row"><span class="about-k">Founded</span><span class="about-v">1924</span></div>
+          <div class="about-row"><span class="about-k">Headquarters</span><span class="about-v">Atlanta, Georgia</span></div>
+          <div class="about-row"><span class="about-k">CEO</span><span class="about-v">Ed Bastian</span></div>
+          <div class="about-row"><span class="about-k">Fleet</span><span class="about-v">~990 aircraft</span></div>
+          <div class="about-h" style="margin-top: 24px;">Common complaints</div>
+          <div class="tag-row"><span class="tag bad">Delays</span><span class="tag bad">Lost baggage</span><span class="tag bad">Customer service</span></div>
+          <div class="about-h" style="margin-top: 20px;">Common praise</div>
+          <div class="tag-row"><span class="tag good">SkyMiles</span><span class="tag good">Delta One</span><span class="tag good">Domestic on-time</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PERSON profile -->
+<section id="person" class="screen">
+  <div class="person">
+    <div class="person-head">
+      <div class="person-pic-lg">S<span class="person-pic-lg-tick">✓</span></div>
+      <div class="person-info">
+        <div class="person-handle-row">
+          <h1 class="person-handle">@simgeh <span style="color:var(--verified);font-size:22px;">✓</span></h1>
+          <span class="person-trust-badge">🛡️ Genuine Voice · 89 auth avg</span>
+          <span class="founding-badge-lg">🏆 Founding 50 × 7</span>
+        </div>
+        <div class="person-real-name">Simge Helvacı · Istanbul, Türkiye</div>
+        <p class="person-bio">Senior PO @ Amadeus by day, harpist & list-maker by night. I review what I actually live through. No bots, no PR, no nonsense.</p>
+        <div class="person-stats">
+          <div class="pstat"><strong>128</strong><span>Verdicts</span></div>
+          <div class="pstat"><strong>14</strong><span>Lists</span></div>
+          <div class="pstat"><strong>1,247</strong><span>Followers</span></div>
+          <div class="pstat"><strong>328</strong><span>Following</span></div>
+          <div class="pstat"><strong>89</strong><span>Avg. authenticity</span></div>
+        </div>
+        <div class="person-actions">
+          <button class="btn primary">Follow</button>
+          <button class="btn secondary">Message</button>
+        </div>
+      </div>
+    </div>
+    <div class="ptabs">
+      <div class="ptab active" onclick="switchPTab('lists', this)">Lists <span class="ptab-count">14</span></div>
+      <div class="ptab" onclick="switchPTab('verdicts', this)">Verdicts <span class="ptab-count">128</span></div>
+      <div class="ptab" onclick="switchPTab('founding', this)">🏆 Founding 50 <span class="ptab-count">7</span></div>
+      <div class="ptab" onclick="switchPTab('about', this)">About</div>
+    </div>
+    <div id="ptab-lists" class="ptab-panel active">
+      <div class="lists-grid">
+        <div class="list-card" onclick="window.open(&apos;biss_list_detail.html&apos;,&apos;_self&apos;)"><div class="list-thumb">🍔</div><div class="list-body"><div class="list-title">Best Hamburgers in Istanbul</div><div class="list-sub"><span class="star">★</span> 23 places added</div></div><div class="list-right"><div class="list-followers">325</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+        <div class="list-card"><div class="list-thumb">🎶</div><div class="list-body"><div class="list-title">Night Out Berlin</div><div class="list-sub"><span class="star">★</span> 8 places added</div></div><div class="list-right"><div class="list-followers">10K</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+        <div class="list-card"><div class="list-thumb">🏖️</div><div class="list-body"><div class="list-title">Bodrum in a Nutshell</div><div class="list-sub"><span class="star">★</span> 8 places added</div></div><div class="list-right"><div class="list-followers">80</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+        <div class="list-card"><div class="list-thumb">☕</div><div class="list-body"><div class="list-title">Coffee Shops Worth the Detour</div><div class="list-sub"><span class="star">★</span> 17 places added</div></div><div class="list-right"><div class="list-followers">512</div><div class="list-followers-label">Followers</div></div><div class="list-chev">›</div></div>
+      </div>
+    </div>
+    <div id="ptab-verdicts" class="ptab-panel">
+      <article class="review"><div class="r-head"><div class="r-avatar" style="cursor:default">✈️</div><div><div class="r-name">Delta Air Lines <span class="r-auth-badge">✓ Authentic 87</span></div><div class="r-when">Company · May 2026</div></div><span class="r-rating">★★<span class="empty">★★★</span></span></div><p class="r-body">"A long-haul JFK–IST itinerary undone by a five-hour unexplained delay, a lost checked bag... The gate agent was a stubborn jerk."</p></article>
+      <article class="review"><div class="r-head"><div class="r-avatar" style="cursor:default;background:linear-gradient(135deg,#16A085,#2ECC71)">☕</div><div><div class="r-name">Kronotrop Coffee <span class="r-auth-badge">✓ Authentic 92</span></div><div class="r-when">Restaurant · March 2026</div></div><span class="r-rating">★★★★★</span></div><p class="r-body">"The Cihangir location is the closest thing Istanbul has to a perfect third-wave coffee shop. Worth the morning walk uphill."</p></article>
+    </div>
+    <div id="ptab-founding" class="ptab-panel">
+      <div style="background: linear-gradient(135deg, #FFF9DB, #FFE8C2); border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 16px;">
+        <div style="font-size: 36px;">🏆</div>
+        <div>
+          <div style="font-weight: 700; font-size: 16px; margin-bottom: 4px;">Founding 50 contributor × 7</div>
+          <div style="font-size: 14px; color: var(--ink-soft); line-height: 1.5;">@simgeh was among the first 50 humans to share a verdict on 7 pages — bringing them from ghost to alive. Founding 50 status is permanent and earns a stamp on the page forever.</div>
+        </div>
+      </div>
+
+      <div class="col-h" style="margin-bottom: 16px;">Pages I helped bring to life</div>
+      <div class="activated-grid">
+        <div class="activated-card" onclick="setProfileState('alive'); go('profile')">
+          <div class="activated-card-stamp">#1</div>
+          <div class="activated-card-emoji">✈️</div>
+          <div class="activated-card-name">Delta Air Lines</div>
+          <div class="activated-card-meta">Activated Mar 2025 · now 1,284 verdicts</div>
+        </div>
+        <div class="activated-card">
+          <div class="activated-card-stamp">#3</div>
+          <div class="activated-card-emoji">☕</div>
+          <div class="activated-card-name">Kronotrop Coffee</div>
+          <div class="activated-card-meta">Activated Apr 2025 · now 312 verdicts</div>
+        </div>
+        <div class="activated-card">
+          <div class="activated-card-stamp">#7</div>
+          <div class="activated-card-emoji">🏨</div>
+          <div class="activated-card-name">Soho House Istanbul</div>
+          <div class="activated-card-meta">Activated Jun 2025 · now 441 verdicts</div>
+        </div>
+        <div class="activated-card">
+          <div class="activated-card-stamp">#12</div>
+          <div class="activated-card-emoji">🍔</div>
+          <div class="activated-card-name">Köfteci Yusuf</div>
+          <div class="activated-card-meta">Activated Aug 2025 · now 197 verdicts</div>
+        </div>
+        <div class="activated-card">
+          <div class="activated-card-stamp">#22</div>
+          <div class="activated-card-emoji">🎭</div>
+          <div class="activated-card-name">Akbank Sanat</div>
+          <div class="activated-card-meta">Activated Oct 2025 · now 88 verdicts</div>
+        </div>
+        <div class="activated-card">
+          <div class="activated-card-stamp">#41</div>
+          <div class="activated-card-emoji">📺</div>
+          <div class="activated-card-name">Severance S2</div>
+          <div class="activated-card-meta">Activated Feb 2026 · now 3,401 verdicts</div>
+        </div>
+        <div class="activated-card ghost-still">
+          <div class="activated-card-stamp">#3</div>
+          <div class="activated-card-emoji">🥐</div>
+          <div class="activated-card-name">Mandabatmaz Cafe</div>
+          <div class="activated-card-meta">Ghost · 12 / 50 verdicts</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ptab-about" class="ptab-panel">
+      <div class="about-card" style="position:static;max-width:540px;">
+        <div class="about-h">About @simgeh</div>
+        <div class="about-row"><span class="about-k">Joined</span><span class="about-v">March 2025</span></div>
+        <div class="about-row"><span class="about-k">Identity verified</span><span class="about-v" style="color:var(--verified)">✓ ID + FaceID</span></div>
+        <div class="about-row"><span class="about-k">Authenticity avg</span><span class="about-v" style="color:var(--verified)">89 / 100</span></div>
+        <div class="about-row"><span class="about-k">Strikes</span><span class="about-v">0 / 5</span></div>
+        <div class="about-row"><span class="about-k">Most-reviewed</span><span class="about-v">Restaurants (47)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>BiSS · Because I Said So · Protected by AI moderation</div>
+  <div>Verified voices · No bots · No lies</div>
+</footer>
+
+<script>
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  function setTab(el) { document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); }
+  function setTabByText(text) { document.querySelectorAll('.nav-tab').forEach(t => { if (t.textContent.trim() === text) t.classList.add('active'); else t.classList.remove('active'); }); }
+  function switchSub(key) {
+    document.querySelectorAll('.sub-tab').forEach(t => t.classList.toggle('active', t.dataset.sub === key));
+    document.querySelectorAll('.sub-panel').forEach(p => p.style.display = 'none');
+    document.getElementById('sub-' + key).style.display = 'block';
+  }
+  function switchPTab(key, el) {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.ptab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('ptab-' + key).classList.add('active');
+  }
+
+  // ===== ALIVE / GHOST toggle on Delta profile =====
+  function setProfileState(state, btn) {
+    if (btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const ghostBanner = document.getElementById('ghostBanner');
+    const ratingBlock = document.getElementById('ratingBlock');
+    const ratingBlockGhost = document.getElementById('ratingBlockGhost');
+    const ghostProgress = document.getElementById('ghostProgressBlock');
+    const cols = document.getElementById('aliveCols');
+
+    if (state === 'ghost') {
+      ghostBanner.style.display = 'flex';
+      ratingBlock.style.display = 'none';
+      ratingBlockGhost.style.display = 'flex';
+      ghostProgress.style.display = 'block';
+      // Blur the verdicts section
+      if (!cols.querySelector('.ghost-locked-overlay')) {
+        cols.classList.add('ghost-locked');
+        const inner = document.createElement('div');
+        inner.className = 'ghost-locked-content';
+        while (cols.firstChild) inner.appendChild(cols.firstChild);
+        cols.appendChild(inner);
+        const overlay = document.createElement('div');
+        overlay.className = 'ghost-locked-overlay';
+        overlay.innerHTML = '<div class="ghost-locked-msg"><strong>👻 Locked until 50 verdicts</strong><span>The full verdict feed unlocks when Delta reaches 50 founding reviewers. Only founding contributors can see the page until then.</span></div>';
+        cols.appendChild(overlay);
+      }
+    } else {
+      ghostBanner.style.display = 'none';
+      ratingBlock.style.display = 'flex';
+      ratingBlockGhost.style.display = 'none';
+      ghostProgress.style.display = 'none';
+      // Unblur
+      const overlay = cols.querySelector('.ghost-locked-overlay');
+      const inner = cols.querySelector('.ghost-locked-content');
+      if (overlay && inner) {
+        cols.classList.remove('ghost-locked');
+        while (inner.firstChild) cols.appendChild(inner.firstChild);
+        overlay.remove();
+        inner.remove();
+      }
+    }
+  }
+  document.querySelectorAll('.fpill').forEach(p => {
+    p.addEventListener('click', () => {
+      if (p.classList.contains('verified')) return;
+      p.parentElement.querySelectorAll('.fpill').forEach(x => { if (!x.classList.contains('verified')) x.classList.remove('active'); });
+      p.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.chip-row .chip').forEach(c => {
+    c.addEventListener('click', () => { c.parentElement.querySelectorAll('.chip').forEach(x => x.classList.remove('selected')); c.classList.add('selected'); });
+  });
+  document.querySelectorAll('.person-row-follow').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      b.classList.toggle('following');
+      b.textContent = b.classList.contains('following') ? 'Following' : 'Follow';
+    });
+  });
+
+  // ===== LIVE MODERATION DEMO on chat input =====
+  const input = document.getElementById('chatInput');
+  const bar = document.getElementById('inputBar');
+  const status = document.getElementById('inputStatus');
+  const helper = document.getElementById('inputHelper');
+
+  // Simplified rule sets (real implementation would use AI classifier on the backend)
+  const DANGER_PATTERNS = [
+    /\b(kill|murder|burn down|destroy|attack|shoot|stab|bomb)\b/i,
+    /\bn[i1]gg|f[a4]gg|tr[a4]nn(?:y|ies)/i,  // slurs (deliberately fuzzy)
+    /should die|deserve to die/i,
+  ];
+  const WARN_PATTERNS = [
+    /\b(racist|sexist|homophob)/i,         // potentially OK but flag
+    /\b\d{1,4}\s+[A-Z][a-z]+\s+(street|st|avenue|ave|road|rd|blvd)\b/i, // street addresses
+    /\b[\w.+-]+@[\w-]+\.[\w.-]+\b/,        // emails
+    /\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/,   // phone numbers
+  ];
+
+  function check(text) {
+    if (!text.trim()) return 'ok';
+    for (const p of DANGER_PATTERNS) if (p.test(text)) return 'danger';
+    for (const p of WARN_PATTERNS) if (p.test(text)) return 'warning';
+    return 'ok';
+  }
+
+  function setStatus(state) {
+    bar.classList.remove('warning', 'danger');
+    helper.classList.remove('warning', 'danger');
+    if (state === 'ok') {
+      status.innerHTML = '<span class="input-status-dot"></span>Tone OK';
+      helper.innerHTML = '<strong>✓ All clear</strong> · BiSS checks every line as you type';
+    } else if (state === 'warning') {
+      bar.classList.add('warning'); helper.classList.add('warning');
+      status.innerHTML = '<span class="input-status-dot"></span>Needs cleanup';
+      helper.innerHTML = '<strong>⚠ Privacy or tone risk</strong> · BiSS will offer a fix when you hit send';
+    } else if (state === 'danger') {
+      bar.classList.add('danger'); helper.classList.add('danger');
+      status.innerHTML = '<span class="input-status-dot"></span>Will be blocked';
+      helper.innerHTML = '<strong>⛔ This will not be published</strong> · Rewrite without threats or slurs';
+    }
+  }
+
+  input.addEventListener('input', () => setStatus(check(input.value)));
+</script>
+</body>
+</html>
