@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Best Hamburgers in Istanbul — BiSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF385C; --coral-dark: #E31C5F; --coral-soft: #FFF0F3;
+    --ink: #222222; --ink-soft: #484848; --muted: #717171;
+    --line: #EBEBEB; --line-soft: #F7F7F7; --bg: #FFFFFF;
+    --verified: #008A05; --verified-soft: #EAFBEC;
+    --warning: #B45309; --gold: #FBBF24;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 28px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+    --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 32px; display: flex; align-items: center; gap: 16px; }
+  .back-btn { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: var(--radius-pill); transition: background 0.2s; }
+  .back-btn:hover { background: var(--line-soft); }
+  .logo { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--coral); margin-left: auto; }
+  .logo-mark { width: 28px; height: 28px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 14px; }
+  .nav-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; margin-left: 16px; }
+
+  /* HERO */
+  .hero { max-width: 1280px; margin: 0 auto; padding: 32px 32px 24px; display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: flex-end; }
+  .hero-cover { width: 280px; height: 280px; border-radius: var(--radius-lg); background: linear-gradient(135deg, #F39C12, #E74C3C); display: flex; align-items: center; justify-content: center; font-size: 130px; box-shadow: var(--shadow-lg); }
+  .hero-eye { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+  .hero-title { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 18px; }
+  .hero-desc { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 20px; max-width: 600px; }
+  .hero-by { display: flex; align-items: center; gap: 12px; font-size: 14px; margin-bottom: 4px; }
+  .hero-by-pic { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; position: relative; }
+  .hero-by-tick { position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; background: var(--verified); color: white; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 900; }
+  .hero-by strong { font-weight: 600; }
+  .hero-by-stats { color: var(--muted); }
+
+  .hero-actions { max-width: 1280px; margin: 0 auto; padding: 12px 32px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--coral); color: white; padding: 12px 24px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--coral-dark); }
+  .btn-secondary { background: white; color: var(--ink); padding: 11px 22px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; border: 1px solid var(--ink); display: flex; align-items: center; gap: 6px; transition: background 0.2s; }
+  .btn-secondary:hover { background: var(--line-soft); }
+  .btn-text { padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+  .btn-text:hover { color: var(--ink); }
+
+  /* LAYOUT: list + map */
+  .page { max-width: 1280px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: 1fr 520px; gap: 32px; align-items: flex-start; }
+
+  /* List section */
+  .list-section h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .list-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+
+  /* Route toolbar */
+  .route-toolbar {
+    background: white; border: 1px solid var(--line);
+    border-radius: var(--radius-lg); padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .route-toolbar-h {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 14px; margin-bottom: 12px;
+  }
+  .route-toolbar-h .ai-pill {
+    background: linear-gradient(135deg, #FF385C, #FFB400); color: white;
+    padding: 3px 10px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .modes { display: flex; gap: 6px; background: var(--line-soft); padding: 4px; border-radius: var(--radius-pill); margin-bottom: 14px; }
+  .mode { flex: 1; padding: 8px 12px; font-size: 13px; font-weight: 600; color: var(--muted); border-radius: var(--radius-pill); cursor: pointer; text-align: center; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .mode:hover { color: var(--ink); }
+  .mode.active { background: white; color: var(--ink); box-shadow: var(--shadow-sm); }
+
+  .route-summary {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .route-stat { display: flex; flex-direction: column; }
+  .route-stat strong { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .route-stat span { font-size: 12px; color: var(--muted); }
+  .route-divider { width: 1px; height: 32px; background: var(--line); }
+  .route-open {
+    margin-left: auto;
+    background: var(--ink); color: white;
+    padding: 10px 18px; border-radius: var(--radius-pill);
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .route-open:hover { background: var(--coral); }
+
+  /* Place cards */
+  .place {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    margin-bottom: 12px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .place:hover { border-color: var(--ink); box-shadow: var(--shadow-md); }
+  .place.active { border: 2px solid var(--coral); padding: 15px; }
+
+  .place-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ink); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    margin-top: 4px;
+  }
+  .place.active .place-num { background: var(--coral); }
+
+  .place-body { min-width: 0; }
+  .place-row-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 6px;
+  }
+  .place-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+  .place-stars {
+    color: var(--coral); font-weight: 700; font-size: 14px;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .place-stars .num { color: var(--ink); }
+  .place-stars .count { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+  .place-meta {
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .meta-dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: 0.6; }
+  .price-level { color: var(--ink); font-weight: 600; }
+
+  .place-address {
+    font-size: 13px; color: var(--ink-soft);
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .biss-quote {
+    background: var(--line-soft);
+    border-left: 3px solid var(--coral);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13px; line-height: 1.5;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .biss-quote-by {
+    font-style: normal; font-size: 12px; color: var(--muted);
+    margin-top: 6px;
+  }
+  .biss-quote-by strong { color: var(--ink); font-weight: 600; }
+
+  .place-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .place-tag {
+    background: var(--line-soft); color: var(--ink-soft);
+    padding: 3px 10px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 600;
+  }
+  .place-tag.signature { background: var(--coral-soft); color: var(--coral); }
+
+  .place-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .place-actions button {
+    padding: 7px 14px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 600;
+    border: 1px solid var(--line); background: white;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .place-actions button:hover { border-color: var(--ink); color: var(--ink); }
+  .place-actions button.primary { background: var(--ink); color: white; border-color: var(--ink); }
+  .place-actions button.primary:hover { background: var(--coral); border-color: var(--coral); }
+
+  /* Open status */
+  .open-now { color: var(--verified); font-weight: 600; }
+  .closed { color: var(--coral-dark); font-weight: 600; }
+
+  /* MAP */
+  .map-wrap {
+    position: sticky;
+    top: 88px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #E8EEF1;
+    height: calc(100vh - 120px);
+    min-height: 600px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
+  }
+  .map {
+    position: relative;
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(135deg, #E8EEF1 0%, #D4DDE3 100%);
+    overflow: hidden;
+  }
+  /* Map "tiles" — fake roads and water using CSS gradients */
+  .map::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      /* Bosphorus / water */
+      linear-gradient(105deg, transparent 38%, #A8C5D6 38%, #A8C5D6 52%, transparent 52%),
+      /* Roads */
+      linear-gradient(0deg, transparent 18%, #F0F2F4 18%, #F0F2F4 19%, transparent 19%),
+      linear-gradient(0deg, transparent 38%, #F0F2F4 38%, #F0F2F4 39%, transparent 39%),
+      linear-gradient(0deg, transparent 60%, #F0F2F4 60%, #F0F2F4 60.8%, transparent 60.8%),
+      linear-gradient(0deg, transparent 80%, #F0F2F4 80%, #F0F2F4 80.8%, transparent 80.8%),
+      linear-gradient(90deg, transparent 15%, #F0F2F4 15%, #F0F2F4 15.5%, transparent 15.5%),
+      linear-gradient(90deg, transparent 25%, #F0F2F4 25%, #F0F2F4 25.8%, transparent 25.8%),
+      linear-gradient(90deg, transparent 65%, #F0F2F4 65%, #F0F2F4 65.8%, transparent 65.8%),
+      linear-gradient(90deg, transparent 78%, #F0F2F4 78%, #F0F2F4 78.6%, transparent 78.6%),
+      /* Parks */
+      radial-gradient(ellipse at 20% 30%, #D4E5C2 0%, transparent 8%),
+      radial-gradient(ellipse at 78% 64%, #D4E5C2 0%, transparent 6%);
+    background-size: 100% 100%;
+  }
+  .map::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Map labels */
+  .map-label {
+    position: absolute;
+    font-size: 10px; font-weight: 600;
+    color: rgba(0,0,0,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+  }
+
+  /* SVG layer for route line */
+  .map-svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Place pins */
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.2s;
+  }
+  .pin:hover, .pin.active { transform: translate(-50%, -100%) scale(1.15); z-index: 4; }
+  .pin-body {
+    width: 36px; height: 36px;
+    background: var(--ink); color: white;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    border: 3px solid white;
+  }
+  .pin-body span { transform: rotate(45deg); }
+  .pin.active .pin-body { background: var(--coral); }
+
+  /* Map controls */
+  .map-controls {
+    position: absolute; top: 16px; right: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+    z-index: 5;
+  }
+  .map-ctrl {
+    width: 40px; height: 40px;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .map-ctrl:hover { background: var(--line-soft); }
+
+  /* Map legend */
+  .map-legend {
+    position: absolute; bottom: 16px; left: 16px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    font-size: 12px;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    z-index: 5;
+  }
+  .legend-line {
+    width: 24px; height: 3px;
+    background: var(--coral);
+    border-radius: 2px;
+  }
+
+  /* Map credit */
+  .map-credit {
+    position: absolute; bottom: 6px; right: 8px;
+    font-size: 9px; color: rgba(0,0,0,0.4);
+    z-index: 5;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .nav { padding: 12px 16px; }
+    .hero { grid-template-columns: 1fr; padding: 20px 16px 16px; gap: 20px; }
+    .hero-cover { width: 200px; height: 200px; font-size: 96px; margin: 0 auto; }
+    .hero-title { font-size: 36px; }
+    .hero-actions { padding: 8px 16px 0; }
+    .page { grid-template-columns: 1fr; padding: 24px 16px; gap: 24px; }
+    .map-wrap { position: static; height: 360px; min-height: 360px; order: -1; }
+    .place-row-top { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="back-btn" onclick="window.history.back()">← Back to @simgeh</button>
+  <div class="logo"><div class="logo-mark">B</div>BiSS</div>
+  <div class="nav-avatar">S</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-cover">🍔</div>
+  <div>
+    <div class="hero-eye">Public list · 6 places · Updated 2 days ago</div>
+    <h1 class="hero-title">Best Hamburgers in Istanbul</h1>
+    <p class="hero-desc">My honest, no-PR list of the burgers worth your time in Istanbul. From the Cihangir hole-in-the-wall to the bazaar steakhouse. Every entry has my own verdict — and only places I've personally eaten at made the cut.</p>
+    <div class="hero-by">
+      <div class="hero-by-pic">S<span class="hero-by-tick">✓</span></div>
+      <div>by <strong>@simgeh</strong> <span style="color:var(--verified)">✓</span></div>
+      <span class="hero-by-stats">· 325 followers · 89 auth avg</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS -->
+<div class="hero-actions">
+  <button class="btn-primary">♡ Follow list</button>
+  <button class="btn-secondary">↗ Share</button>
+  <button class="btn-secondary">⤓ Save offline</button>
+  <button class="btn-text">⋯ More</button>
+</div>
+
+<!-- MAIN -->
+<div class="page">
+
+  <!-- LEFT: list -->
+  <section class="list-section">
+    <h2>6 places · in route order</h2>
+    <p class="list-sub">Click any place to see it on the map · Click the route to open in Google Maps</p>
+
+    <!-- Route toolbar -->
+    <div class="route-toolbar">
+      <div class="route-toolbar-h">
+        <span class="ai-pill">✨ Smart route</span>
+        BiSS optimized this route to save you time
+      </div>
+      <div class="modes">
+        <button class="mode active" onclick="setMode(this, 'walking')">🚶 Walk</button>
+        <button class="mode" onclick="setMode(this, 'driving')">🚗 Drive</button>
+        <button class="mode" onclick="setMode(this, 'transit')">🚇 Transit</button>
+        <button class="mode" onclick="setMode(this, 'cycling')">🚲 Bike</button>
+      </div>
+      <div class="route-summary">
+        <div class="route-stat"><strong id="totalTime">2h 14m</strong><span>Total time</span></div>
+        <div class="route-divider"></div>
+        <div class="route-stat"><strong id="totalDist">9.2 km</strong><span>Distance</span></div>
+        <div class="route-divider"></div>
+        <div class="route-stat"><strong>6</strong><span>Stops</span></div>
+        <button class="route-open" onclick="openGmaps()">
+          🗺️ Open in Google Maps
+        </button>
+      </div>
+    </div>
+
+    <!-- Place cards -->
+    <div id="placeList">
+      <!-- Place 1 -->
+      <div class="place active" data-id="1" onclick="selectPlace(1)">
+        <div class="place-num">1</div>
+        <div class="place-body">
+          <div class="place-row-top">
+            <div class="place-name">B.A.D Burger</div>
+            <div class="place-stars">
+              <span>★</span><span class="num">4.8</span>
+              <span class="count">(1,396)</span>
+            </div>
+          </div>
+          <div class="place-meta">
+            <span>Hamburger restaurant</span>
+            <span class="meta-dot"></span>
+            <span class="price-level">$$</span>
+            <span class="meta-dot"></span>
+            <span class="open-now">● Open until 9:00 PM</span>
+          </div>
+          <div class="place-address">📍 Cihangir, Bakraç Sk. 15/A · Beyoğlu</div>
+          <div class="biss-quote">
+            "Smash burger here is genuinely transcendent. The owner remembers regulars by name. The truffle parmesan fries are not a gimmick — they're better than the burger, which is saying something."
+            <div class="biss-quote-by">by <strong>@simgeh</strong> · ★★★★★ · ✓ Authentic 92</div>
+          </div>
+          <div class="place-tags">
+            <span class="place-tag signature">Smash burger ★</span>
+            <span class="place-tag">Truffle fries</span>
+            <span class="place-tag">Casual</span>
+          </div>
+          <div class="place-actions">
+            <button class="primary">See BiSS profile →</button>
+            <button>🧭 Directions</button>
+            <button>📞 Call</button>
+            <button>🌐 Website</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place 2 -->
+      <div class="place" data-id="2" onclick="selectPlace(2)">
+        <div class="place-num">2</div>
+        <div class="place-body">
+          <div class="place-row-top">
+            <div class="place-name">Horo Burger</div>
+            <div class="place-stars">
+              <span>★</span><span class="num">4.8</span>
+              <span class="count">(1,627)</span>
+            </div>
+          </div>
+          <div class="place-meta">
+            <span>Hamburger restaurant</span>
+            <span class="meta-dot"></span>
+            <span class="price-level">$$</span>
+            <span class="meta-dot"></span>
+            <span class="open-now">● Open until 9:00 PM</span>
+          </div>
+          <div class="place-address">📍 Bozkurt, Türkbeyi Sk. 53/A · Şişli</div>
+          <div class="biss-quote">
+            "Horror-themed interior is goofy fun and the Tulum burger with blue cheese is the move. Gihan, the owner, will chat your ear off in good English. Closed Sundays — plan accordingly."
+            <div class="biss-quote-by">by <strong>@simgeh</strong> · ★★★★★ · ✓ Authentic 88</div>
+          </div>
+          <div class="place-tags">
+            <span class="place-tag signature">Tulum burger ★</span>
+            <span class="place-tag">Quirky vibe</span>
+            <span class="place-tag">Owner-run</span>
+          </div>
+          <div class="place-actions">
+            <button class="primary">See BiSS profile →</button>
+            <button>🧭 Directions</button>
+            <button>📞 Call</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place 3 -->
+      <div class="place" data-id="3" onclick="selectPlace(3)">
+        <div class="place-num">3</div>
+        <div class="place-body">
+          <div class="place-row-top">
+            <div class="place-name">Bonbon Burger Kadıköy</div>
+            <div class="place-stars">
+              <span>★</span><span class="num">4.6</span>
+              <span class="count">(287)</span>
+            </div>
+          </div>
+          <div class="place-meta">
+            <span>Hamburger restaurant</span>
+            <span class="meta-dot"></span>
+            <span class="price-level">$$</span>
+            <span class="meta-dot"></span>
+            <span class="open-now">● Open until 11:00 PM</span>
+          </div>
+          <div class="place-address">📍 Caferağa, Kadıköy · Asian side</div>
+          <div class="biss-quote">
+            "The reason to cross to the Asian side. Their pickle game is unmatched and the patty smash is properly seasoned. Order the double, do not be a coward."
+            <div class="biss-quote-by">by <strong>@simgeh</strong> · ★★★★★ · ✓ Authentic 91</div>
+          </div>
+          <div class="place-tags">
+            <span class="place-tag signature">Double smash ★</span>
+            <span class="place-tag">Pickles</span>
+            <span class="place-tag">Asian side</span>
+          </div>
+          <div class="place-actions">
+            <button class="primary">See BiSS profile →</button>
+            <button>🧭 Directions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place 4 -->
+      <div class="place" data-id="4" onclick="selectPlace(4)">
+        <div class="place-num">4</div>
+        <div class="place-body">
+          <div class="place-row-top">
+            <div class="place-name">Köfteci Yusuf Karaköy</div>
+            <div class="place-stars">
+              <span>★</span><span class="num">4.7</span>
+              <span class="count">(412)</span>
+            </div>
+          </div>
+          <div class="place-meta">
+            <span>Burger & köfte</span>
+            <span class="meta-dot"></span>
+            <span class="price-level">$</span>
+            <span class="meta-dot"></span>
+            <span class="open-now">● Open until 10:00 PM</span>
+          </div>
+          <div class="place-address">📍 Karaköy waterfront · Beyoğlu</div>
+          <div class="biss-quote">
+            "The dirty stepchild of this list — half köfte joint, half burger spot, fully delicious. The 'Karaköy melt' shouldn't work but it absolutely does. Cheapest stop on the list."
+            <div class="biss-quote-by">by <strong>@simgeh</strong> · ★★★★★ · ✓ Authentic 86</div>
+          </div>
+          <div class="place-tags">
+            <span class="place-tag signature">Karaköy melt ★</span>
+            <span class="place-tag">Budget</span>
+            <span class="place-tag">Late night</span>
+          </div>
+          <div class="place-actions">
+            <button class="primary">See BiSS profile →</button>
+            <button>🧭 Directions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place 5 -->
+      <div class="place" data-id="5" onclick="selectPlace(5)">
+        <div class="place-num">5</div>
+        <div class="place-body">
+          <div class="place-row-top">
+            <div class="place-name">Tomtom Burger Beyoğlu</div>
+            <div class="place-stars">
+              <span>★</span><span class="num">4.5</span>
+              <span class="count">(156)</span>
+            </div>
+          </div>
+          <div class="place-meta">
+            <span>Hamburger restaurant</span>
+            <span class="meta-dot"></span>
+            <span class="price-level">$$</span>
+            <span class="meta-dot"></span>
+            <span class="open-now">● Open until 12:00 AM</span>
+          </div>
+          <div class="place-address">📍 Tomtom Mh. · Beyoğlu (near Galata)</div>
+          <div class="biss-quote">
+            "Walking distance from Galata Tower so it's touristed, but earns its rep on the buttermilk-fried chicken burger. Skip the regular burger — the chicken is the whole point."
+            <div class="biss-quote-by">by <strong>@simgeh</strong> · ★★★★☆ · ✓ Authentic 84</div>
+          </div>
+          <div class="place-tags">
+            <span class="place-tag signature">Buttermilk chicken ★</span>
+            <span class="place-tag">Near Galata</span>
+            <span class="place-tag">Late night</span>
+          </div>
+          <div class="place-actions">
+            <button class="primary">See BiSS profile →</button>
+            <button>🧭 Directions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place 6 -->
+      <div class="place" data-id="6" onclick="selectPlace(6)">
+        <div class="place-num">6</div>
+        <div class="place-body">
+          <div class="place-row-top">
+            <div class="place-name">Nusr-Et Steakhouse <span style="font-size:13px; color:var(--muted); font-weight:500;">(if you must)</span></div>
+            <div class="place-stars">
+              <span>★</span><span class="num">4.3</span>
+              <span class="count">(10,443)</span>
+            </div>
+          </div>
+          <div class="place-meta">
+            <span>Steakhouse · burger menu</span>
+            <span class="meta-dot"></span>
+            <span class="price-level">$$$$</span>
+            <span class="meta-dot"></span>
+            <span class="open-now">● Open until 11:30 PM</span>
+          </div>
+          <div class="place-address">📍 Sandal Bedesteni · Grand Bazaar · Fatih</div>
+          <div class="biss-quote">
+            "Listed only so you can say you tried it. The signature burger arrives medium-rare when you ordered medium and overpriced regardless of doneness. The bread is good. The bread is the only thing that's good."
+            <div class="biss-quote-by">by <strong>@simgeh</strong> · ★☆☆☆☆ · ✓ Authentic 95</div>
+          </div>
+          <div class="place-tags">
+            <span class="place-tag" style="background:var(--coral-soft); color:var(--coral)">Avoid the hype</span>
+            <span class="place-tag">Tourist trap</span>
+            <span class="place-tag">$$$$</span>
+          </div>
+          <div class="place-actions">
+            <button class="primary">See BiSS profile →</button>
+            <button>🧭 Directions</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT: map (sticky) -->
+  <aside class="map-wrap">
+    <div class="map" id="map">
+      <!-- City labels -->
+      <div class="map-label" style="top:24%; left:32%;">BEYOĞLU</div>
+      <div class="map-label" style="top:60%; left:22%;">FATIH</div>
+      <div class="map-label" style="top:64%; left:78%;">KADIKÖY</div>
+      <div class="map-label" style="top:38%; left:64%; color:rgba(20,80,140,0.5);">BOSPHORUS</div>
+      <div class="map-label" style="top:14%; left:42%;">ŞİŞLİ</div>
+
+      <!-- SVG route line connecting pins -->
+      <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF385C"/>
+            <stop offset="100%" stop-color="#E31C5F"/>
+          </linearGradient>
+        </defs>
+        <!-- Route line: 1→2→3→4→5→6 -->
+        <path id="routeLine"
+              d="M 30 38  Q 35 22, 42 18  Q 50 26, 56 32  L 78 52  Q 70 70, 42 64  Q 32 72, 28 76  Q 22 70, 34 56  Q 50 50, 56 72"
+              fill="none"
+              stroke="url(#routeGrad)"
+              stroke-width="0.7"
+              stroke-linecap="round"
+              stroke-dasharray="2 1.2"
+              opacity="0.85"/>
+      </svg>
+
+      <!-- Pins (positioned roughly to look like Istanbul) -->
+      <div class="pin active" data-id="1" style="top:38%; left:30%;" onclick="selectPlace(1)"><div class="pin-body"><span>1</span></div></div>
+      <div class="pin" data-id="2" style="top:18%; left:42%;" onclick="selectPlace(2)"><div class="pin-body"><span>2</span></div></div>
+      <div class="pin" data-id="3" style="top:52%; left:78%;" onclick="selectPlace(3)"><div class="pin-body"><span>3</span></div></div>
+      <div class="pin" data-id="4" style="top:64%; left:42%;" onclick="selectPlace(4)"><div class="pin-body"><span>4</span></div></div>
+      <div class="pin" data-id="5" style="top:76%; left:28%;" onclick="selectPlace(5)"><div class="pin-body"><span>5</span></div></div>
+      <div class="pin" data-id="6" style="top:72%; left:56%;" onclick="selectPlace(6)"><div class="pin-body"><span>6</span></div></div>
+
+      <!-- Map controls -->
+      <div class="map-controls">
+        <div class="map-ctrl">+</div>
+        <div class="map-ctrl">−</div>
+        <div class="map-ctrl" title="My location">⊙</div>
+        <div class="map-ctrl" title="Layers">⌑</div>
+      </div>
+
+      <!-- Legend -->
+      <div class="map-legend">
+        <span class="legend-line"></span>
+        <span>Walking route · 2h 14m · 9.2 km</span>
+      </div>
+
+      <div class="map-credit">Map illustration · Open in Google Maps for live data</div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  function selectPlace(id) {
+    // Deactivate all
+    document.querySelectorAll('.place').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+    // Activate the clicked one
+    const card = document.querySelector(`.place[data-id="${id}"]`);
+    const pin = document.querySelector(`.pin[data-id="${id}"]`);
+    card.classList.add('active');
+    pin.classList.add('active');
+    // Scroll card into view if not visible
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function setMode(btn, mode) {
+    btn.parentElement.querySelectorAll('.mode').forEach(m => m.classList.remove('active'));
+    btn.classList.add('active');
+    const times = { walking: '2h 14m', driving: '38 min', transit: '1h 12m', cycling: '52 min' };
+    const dists = { walking: '9.2 km', driving: '12.4 km', transit: '11.8 km', cycling: '10.1 km' };
+    document.getElementById('totalTime').textContent = times[mode];
+    document.getElementById('totalDist').textContent = dists[mode];
+    document.querySelector('.map-legend span:last-child').textContent =
+      `${mode.charAt(0).toUpperCase() + mode.slice(1)} route · ${times[mode]} · ${dists[mode]}`;
+  }
+
+  function openGmaps() {
+    // Real Google Maps directions URL with these 6 stops
+    const origin = '41.03151,28.984379'; // B.A.D
+    const dest = '41.0103,28.9699';     // Nusr-Et
+    const waypoints = [
+      '41.050939,28.983943',  // Horo
+      '40.987,29.025',        // Bonbon Kadıköy approx
+      '41.025,28.974',        // Köfteci Karaköy approx
+      '41.029,28.978'         // Tomtom Beyoğlu approx
+    ].join('|');
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&waypoints=${waypoints}&travelmode=walking`;
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>

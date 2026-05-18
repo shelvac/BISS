@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mira Vale on BiSS — Verified Celebrity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF385C; --coral-dark: #E31C5F; --coral-soft: #FFF0F3;
+    --ink: #222222; --ink-soft: #484848; --muted: #717171;
+    --line: #EBEBEB; --line-soft: #F7F7F7; --bg: #FFFFFF;
+    --verified: #008A05; --verified-soft: #EAFBEC;
+    --gold: #D4A437; --gold-dark: #A8821C; --gold-soft: #FBF3DD;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 28px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+    --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 32px; display: flex; align-items: center; gap: 16px; }
+  .back-btn { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: var(--radius-pill); transition: background 0.2s; }
+  .back-btn:hover { background: var(--line-soft); }
+  .logo { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--coral); margin-left: auto; }
+  .logo-mark { width: 28px; height: 28px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 14px; }
+  .nav-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #FF385C, #FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; margin-left: 16px; }
+
+  /* ====== CELEBRITY HERO ====== */
+  .celeb-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 50%, #4a2c6e 100%);
+    color: white;
+    padding: 56px 32px 80px;
+  }
+  /* Decorative texture in hero */
+  .celeb-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(212, 164, 55, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(255, 56, 92, 0.12) 0%, transparent 50%);
+  }
+  .celeb-hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .celeb-hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 200px 1fr auto;
+    gap: 40px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .celeb-avatar-wrap {
+    position: relative;
+    width: 200px; height: 200px;
+  }
+  .celeb-avatar {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: linear-gradient(135deg, #F472B6, #C084FC, #818CF8);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800; font-size: 72px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35), 0 0 0 4px rgba(212, 164, 55, 0.4);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+  .celeb-tick-lg {
+    position: absolute; bottom: 8px; right: 8px;
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900;
+    border: 5px solid #1a0f2e;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .celeb-meta-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .celeb-meta-pill {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    padding: 4px 12px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .celeb-meta-pill.ghost {
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .celeb-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .celeb-handle {
+    font-size: 18px; color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .celeb-bio {
+    font-size: 16px; line-height: 1.55;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+  .celeb-stats {
+    display: flex; gap: 36px; margin-bottom: 28px;
+  }
+  .cs { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .cs strong { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; color: white; }
+
+  .celeb-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-follow {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+    padding: 14px 32px; border-radius: var(--radius-pill);
+    font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(212, 164, 55, 0.4);
+  }
+  .btn-follow:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212, 164, 55, 0.5); }
+  .btn-notif {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 13px 22px; border-radius: var(--radius-pill);
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-notif:hover { background: rgba(255,255,255,0.18); }
+  .btn-share {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* Right side: highlight stat panel */
+  .celeb-side-panel {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    backdrop-filter: blur(12px);
+    min-width: 240px;
+  }
+  .csp-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+  .csp-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; }
+  .csp-row:first-of-type { border-top: none; }
+  .csp-row .emoji { font-size: 18px; }
+  .csp-row strong { color: white; }
+
+  /* ====== TAB BAR ====== */
+  .tab-bar {
+    position: sticky; top: 62px;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    z-index: 40;
+  }
+  .tab-bar-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 32px;
+    display: flex; gap: 32px;
+  }
+  .tab {
+    padding: 18px 4px; font-size: 14px; font-weight: 600;
+    color: var(--muted); cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); border-bottom-color: var(--gold); }
+  .tab-count {
+    background: var(--line-soft); color: var(--ink-soft);
+    padding: 2px 10px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 700;
+  }
+  .tab.active .tab-count { background: var(--gold-soft); color: var(--gold-dark); }
+
+  /* ====== PAGE CONTENT ====== */
+  .page { max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; }
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Featured route hero card */
+  .feature-route {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 40px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: var(--shadow-lg);
+  }
+  .feature-route:hover { transform: translateY(-2px); }
+  .feature-route-bg {
+    aspect-ratio: 16 / 7;
+    background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 100%);
+    position: relative;
+  }
+  .feature-route-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 25% 50%, rgba(212, 164, 55, 0.4), transparent 60%),
+      radial-gradient(circle at 75% 50%, rgba(255, 56, 92, 0.3), transparent 60%);
+  }
+  .feature-route-emoji {
+    position: absolute; right: 80px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 240px; opacity: 0.85;
+  }
+  .feature-route-content {
+    position: absolute; left: 48px; bottom: 40px;
+    color: white;
+    max-width: 60%;
+  }
+  .feature-route-eye {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .feature-route-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 56px; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1;
+    margin-bottom: 14px;
+  }
+  .feature-route-meta {
+    font-size: 16px; color: rgba(255,255,255,0.85);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .feature-route-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; color: var(--ink);
+    padding: 12px 24px; border-radius: var(--radius-pill);
+    font-size: 14px; font-weight: 700;
+  }
+
+  /* Section header */
+  .section-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 20px; margin-top: 56px;
+  }
+  .section-h:first-of-type { margin-top: 0; }
+  .section-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-link { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; cursor: pointer; }
+
+  /* Routes grid */
+  .routes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .route-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 1px solid var(--line);
+  }
+  .route-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--gold);
+  }
+  .route-cover {
+    aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    position: relative;
+  }
+  .route-card:nth-child(1) .route-cover { background: linear-gradient(135deg, #F472B6, #C084FC); }
+  .route-card:nth-child(2) .route-cover { background: linear-gradient(135deg, #FBBF24, #F472B6); }
+  .route-card:nth-child(3) .route-cover { background: linear-gradient(135deg, #60A5FA, #818CF8); }
+  .route-card:nth-child(4) .route-cover { background: linear-gradient(135deg, #34D399, #60A5FA); }
+  .route-card:nth-child(5) .route-cover { background: linear-gradient(135deg, #F87171, #FBBF24); }
+  .route-card:nth-child(6) .route-cover { background: linear-gradient(135deg, #A78BFA, #F472B6); }
+  .route-tier {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(255,255,255,0.95);
+    padding: 4px 10px; border-radius: var(--radius-pill);
+    font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .route-tier.gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white;
+  }
+  .route-info { padding: 18px 20px; }
+  .route-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .route-meta { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .meta-dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: 0.5; }
+  .route-followers {
+    margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 12px; border-top: 1px solid var(--line-soft);
+  }
+  .route-followers strong { font-size: 16px; font-weight: 700; }
+  .route-followers span { font-size: 12px; color: var(--muted); }
+  .route-followers .chev { font-size: 18px; color: var(--ink-soft); }
+
+  /* ====== VERDICTS TAB ====== */
+  .verdict {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+  .verdict:hover { border-color: var(--gold); }
+  .verdict-head {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+  }
+  .vh-subject-icon {
+    width: 56px; height: 56px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #FFE5E5, #FFD1DC);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .vh-subject-name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .vh-subject-meta { font-size: 13px; color: var(--muted); }
+  .vh-rating { margin-left: auto; color: var(--coral); font-size: 18px; letter-spacing: 2px; }
+  .vh-rating .empty { color: var(--line); }
+  .v-body { font-size: 16px; line-height: 1.65; color: var(--ink-soft); margin-bottom: 14px; }
+  .v-foot { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .v-celeb-badge {
+    background: var(--gold-soft); color: var(--gold-dark);
+    padding: 3px 10px; border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: 700;
+  }
+  .v-react {
+    display: flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: var(--radius-pill);
+    background: var(--line-soft);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .v-react:hover { background: var(--coral-soft); color: var(--coral); }
+
+  /* ====== TOUR / CALENDAR TAB ====== */
+  .tour-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 20px; align-items: center;
+    transition: all 0.2s;
+  }
+  .tour-card:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+  .tour-date {
+    background: var(--ink); color: white;
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .tour-date .month { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+  .tour-date .day { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin: 4px 0; }
+  .tour-date .year { font-size: 11px; opacity: 0.5; }
+  .tour-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .tour-info .city { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .tour-info .has-list {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold-soft); color: var(--gold-dark);
+    padding: 4px 10px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 600;
+  }
+  .tour-cta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .tour-cta .primary {
+    background: var(--ink); color: white;
+    padding: 8px 16px; border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: 600;
+  }
+  .tour-cta .primary:hover { background: var(--gold); }
+  .tour-cta .secondary {
+    color: var(--ink-soft); font-size: 12px; font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* ====== ABOUT TAB ====== */
+  .about-grid { display: grid; grid-template-columns: 1fr 360px; gap: 40px; }
+  .about-card { background: white; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; }
+  .about-h { font-size: 18px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .about-row { display: flex; justify-content: space-between; padding: 12px 0; font-size: 14px; border-top: 1px solid var(--line-soft); }
+  .about-row:first-of-type { border-top: none; }
+  .about-k { color: var(--muted); }
+  .about-v { font-weight: 600; text-align: right; max-width: 60%; }
+  .verified-bar {
+    background: var(--gold-soft);
+    border-radius: var(--radius-md);
+    padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 14px; color: var(--ink-soft);
+  }
+  .vb-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; flex-shrink: 0;
+  }
+  .vb-icon { box-shadow: 0 0 0 3px rgba(212,164,55,0.15); }
+  .verified-bar strong { color: var(--ink); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .celeb-hero { padding: 32px 16px 48px; }
+    .celeb-hero-inner { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+    .celeb-avatar-wrap, .celeb-avatar { width: 140px; height: 140px; }
+    .celeb-avatar { font-size: 56px; }
+    .celeb-tick-lg { width: 40px; height: 40px; font-size: 18px; border-width: 4px; }
+    .celeb-name { font-size: 40px; }
+    .celeb-stats { gap: 20px; }
+    .cs strong { font-size: 22px; }
+    .celeb-side-panel { width: 100%; }
+    .tab-bar-inner { padding: 0 16px; overflow-x: auto; }
+    .tab-bar-inner::-webkit-scrollbar { display: none; }
+    .tab { white-space: nowrap; }
+    .page { padding: 24px 16px; }
+    .feature-route-bg { aspect-ratio: 4 / 5; }
+    .feature-route-content { left: 24px; right: 24px; bottom: 24px; max-width: none; }
+    .feature-route-emoji { font-size: 140px; right: 20px; top: 20%; transform: none; }
+    .feature-route-title { font-size: 36px; }
+    .routes-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .tour-card { grid-template-columns: 64px 1fr; }
+    .tour-cta { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="back-btn" onclick="window.history.back()">← Back</button>
+  <div class="logo"><div class="logo-mark">B</div>BiSS</div>
+  <div class="nav-avatar">S</div>
+</nav>
+
+<!-- ============ CELEBRITY HERO ============ -->
+<section class="celeb-hero">
+  <div class="celeb-hero-inner">
+
+    <div class="celeb-avatar-wrap">
+      <div class="celeb-avatar">M</div>
+      <div class="celeb-tick-lg">✓</div>
+    </div>
+
+    <div class="celeb-info">
+      <div class="celeb-meta-row">
+        <span class="celeb-meta-pill">★ Verified Celebrity</span>
+        <span class="celeb-meta-pill ghost">Musician · Songwriter</span>
+        <span class="celeb-meta-pill ghost">📍 Nashville / NYC</span>
+      </div>
+      <h1 class="celeb-name">Mira Vale</h1>
+      <div class="celeb-handle">@miravale <span style="color: var(--gold); font-size: 22px;">✓</span></div>
+      <p class="celeb-bio">Pop / folk songwriter. Eight albums, three tours, infinite small coffee shops. I post routes from cities I actually love — what I order, where I sit, what to skip. No PR, no sponsors, no nonsense. If a place is on my list, I've been there at least three times.</p>
+
+      <div class="celeb-stats">
+        <div class="cs"><strong>2.4M</strong>Followers</div>
+        <div class="cs"><strong>14</strong>Routes</div>
+        <div class="cs"><strong>89</strong>Verdicts</div>
+        <div class="cs"><strong style="color: var(--gold);">94</strong>Auth avg</div>
+      </div>
+
+      <div class="celeb-actions">
+        <button class="btn-follow">♡ Follow Mira</button>
+        <button class="btn-notif">🔔 Notify on new routes</button>
+        <button class="btn-share">↗</button>
+      </div>
+    </div>
+
+    <div class="celeb-side-panel">
+      <div class="csp-label">🗓️ Next on tour</div>
+      <div class="csp-row">
+        <span class="emoji">🎤</span>
+        <div><strong>Madison Square Garden</strong><br><span style="color: rgba(255,255,255,0.6);">Jun 14, 2026 · NYC</span></div>
+      </div>
+      <div class="csp-row">
+        <span class="emoji">📍</span>
+        <div><strong>New York route</strong> live<br><span style="color: rgba(255,255,255,0.6);">My 11 favorite spots</span></div>
+      </div>
+      <div class="csp-row" style="padding-top: 14px;">
+        <button style="background: white; color: #1a0f2e; padding: 8px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; width: 100%;">See full tour calendar →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TAB BAR ============ -->
+<nav class="tab-bar">
+  <div class="tab-bar-inner">
+    <div class="tab active" onclick="setTab(this, 'routes')">Routes <span class="tab-count">14</span></div>
+    <div class="tab" onclick="setTab(this, 'verdicts')">Verdicts <span class="tab-count">89</span></div>
+    <div class="tab" onclick="setTab(this, 'tour')">🎤 Tour & city routes</div>
+    <div class="tab" onclick="setTab(this, 'about')">About</div>
+  </div>
+</nav>
+
+<!-- ============ PAGE CONTENT ============ -->
+<div class="page">
+
+  <!-- ROUTES TAB -->
+  <section id="panel-routes" class="panel active">
+
+    <!-- Featured / pinned route -->
+    <div class="feature-route" onclick="window.open('biss_list_detail.html', '_self')">
+      <div class="feature-route-bg">
+        <div class="feature-route-emoji">☕</div>
+        <div class="feature-route-content">
+          <div class="feature-route-eye">⭐ Pinned route · Mira's pick of the month</div>
+          <h2 class="feature-route-title">My quiet New York</h2>
+          <div class="feature-route-meta">
+            11 places · The coffee shops, bookshops & vintage stores where I disappear when I'm in town. ★ from 4.7 · ◇ 142K followers
+          </div>
+          <span class="feature-route-cta">Open route →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other routes -->
+    <div class="section-h">
+      <div class="section-title">More from Mira</div>
+      <div class="section-link">See all 14</div>
+    </div>
+
+    <div class="routes-grid">
+      <div class="route-card" onclick="window.open('biss_list_detail.html', '_self')">
+        <div class="route-cover">☕
+          <span class="route-tier gold">⭐ Pinned</span>
+        </div>
+        <div class="route-info">
+          <div class="route-title">My quiet New York</div>
+          <div class="route-meta">11 places<span class="meta-dot"></span>NYC<span class="meta-dot"></span>Coffee · Books · Vintage</div>
+          <div class="route-followers"><strong>142K</strong><span>Followers</span><span class="chev">›</span></div>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-cover">🎤
+          <span class="route-tier">Tour mode</span>
+        </div>
+        <div class="route-info">
+          <div class="route-title">Where I unwind on tour</div>
+          <div class="route-meta">8 places<span class="meta-dot"></span>Multi-city<span class="meta-dot"></span>Hotels & spas</div>
+          <div class="route-followers"><strong>89K</strong><span>Followers</span><span class="chev">›</span></div>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-cover">📚</div>
+        <div class="route-info">
+          <div class="route-title">Bookshops I write in</div>
+          <div class="route-meta">7 places<span class="meta-dot"></span>Multi-city<span class="meta-dot"></span>Bookstores</div>
+          <div class="route-followers"><strong>56K</strong><span>Followers</span><span class="chev">›</span></div>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-cover">🌃
+          <span class="route-tier">New</span>
+        </div>
+        <div class="route-info">
+          <div class="route-title">Late-night Nashville</div>
+          <div class="route-meta">9 places<span class="meta-dot"></span>Nashville<span class="meta-dot"></span>Bars · Diners</div>
+          <div class="route-followers"><strong>38K</strong><span>Followers</span><span class="chev">›</span></div>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-cover">🥐</div>
+        <div class="route-info">
+          <div class="route-title">Paris off the postcards</div>
+          <div class="route-meta">14 places<span class="meta-dot"></span>Paris<span class="meta-dot"></span>Bakeries · Bistros</div>
+          <div class="route-followers"><strong>211K</strong><span>Followers</span><span class="chev">›</span></div>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-cover">🎬</div>
+        <div class="route-info">
+          <div class="route-title">Where I wrote 'Indigo'</div>
+          <div class="route-meta">6 places<span class="meta-dot"></span>LA<span class="meta-dot"></span>Studios · Cafés</div>
+          <div class="route-followers"><strong>183K</strong><span>Followers</span><span class="chev">›</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial pull-quote -->
+    <div style="margin-top: 56px; padding: 32px; background: linear-gradient(135deg, var(--gold-soft), #FFF9DB); border-radius: var(--radius-xl); text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">
+      <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; line-height: 1.3; color: var(--ink); margin-bottom: 16px;">"BiSS is the only place I share where I actually go. No press, no sponsors — just the spots that mean something to me."</div>
+      <div style="font-size: 14px; color: var(--ink-soft); font-weight: 600;">— Mira Vale, from her welcome message to BiSS</div>
+    </div>
+  </section>
+
+  <!-- VERDICTS TAB -->
+  <section id="panel-verdicts" class="panel">
+    <div class="verified-bar">
+      <div class="vb-icon">★</div>
+      <div>This is a <strong>verified celebrity profile</strong>. Mira's identity was confirmed by Anthropic-tier verification. Her verdicts count once like everyone else's — celebrity status doesn't influence subject ratings.</div>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-head">
+        <div class="vh-subject-icon">☕</div>
+        <div>
+          <div class="vh-subject-name">787 Coffee</div>
+          <div class="vh-subject-meta">93 Worth St · Tribeca · NYC</div>
+        </div>
+        <div class="vh-rating">★★★★★</div>
+      </div>
+      <p class="v-body">"The Puerto Rican coffee here is the real reason I keep ending up in Tribeca. Mazapan latte is the move — order the whiskey-infused if it's a writing day. The owner Milo remembers everyone's order, which sounds like a nice detail until you've had a Tuesday where someone treats you like a regular for the first time."</p>
+      <div class="v-foot">
+        <span class="v-celeb-badge">★ Celebrity verdict</span>
+        <span>May 4, 2026</span>
+        <span style="margin-left: auto; display: flex; gap: 8px;">
+          <span class="v-react">❤️ 84K</span>
+          <span class="v-react">💬 1,247</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-head">
+        <div class="vh-subject-icon" style="background: linear-gradient(135deg, #FFF4E5, #FFE8C2);">📚</div>
+        <div>
+          <div class="vh-subject-name">Three Lives & Company</div>
+          <div class="vh-subject-meta">154 W 10th St · West Village · NYC</div>
+        </div>
+        <div class="vh-rating">★★★★★</div>
+      </div>
+      <p class="v-body">"I have written entire songs in the corner of this place. The staff hand-wraps your book with a sticker and a ribbon — old-fashioned in the way that feels generous, not curated. Their poetry section is worth getting on the F train for."</p>
+      <div class="v-foot">
+        <span class="v-celeb-badge">★ Celebrity verdict</span>
+        <span>Apr 18, 2026</span>
+        <span style="margin-left: auto; display: flex; gap: 8px;">
+          <span class="v-react">❤️ 127K</span>
+          <span class="v-react">💬 2,891</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-head">
+        <div class="vh-subject-icon" style="background: linear-gradient(135deg, #FFE5F4, #FFC2E3);">👜</div>
+        <div>
+          <div class="vh-subject-name">Hamlet's Vintage</div>
+          <div class="vh-subject-meta">161 W 4th St · West Village · NYC</div>
+        </div>
+        <div class="vh-rating">★★★★<span class="empty">★</span></div>
+      </div>
+      <p class="v-body">"Manolo helped me find the leather jacket I wore on the Indigo cover. The dog's name is Dita. The prices reflect the curation — not a thrift store, and the staff would prefer you not pretend it is. Worth it for one piece you'll wear forever."</p>
+      <div class="v-foot">
+        <span class="v-celeb-badge">★ Celebrity verdict</span>
+        <span>Mar 22, 2026</span>
+        <span style="margin-left: auto; display: flex; gap: 8px;">
+          <span class="v-react">❤️ 211K</span>
+          <span class="v-react">💬 4,108</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR TAB -->
+  <section id="panel-tour" class="panel">
+    <div style="background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 100%); color: white; border-radius: var(--radius-xl); padding: 32px; margin-bottom: 32px;">
+      <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;">★ The Indigo Tour · 2026</div>
+      <h2 style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 40px; font-weight: 700; margin-bottom: 12px;">A route for every city we visit</h2>
+      <p style="color: rgba(255,255,255,0.8); max-width: 600px; line-height: 1.55;">For every stop on tour, I'll publish a BiSS route a week before the show. Where to grab coffee, where I'll be soundchecking, where I'll quietly be on the night off. Follow my profile to get notified.</p>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-date"><div class="month">JUN</div><div class="day">14</div><div class="year">2026</div></div>
+      <div class="tour-info">
+        <h3>Madison Square Garden</h3>
+        <div class="city">New York, NY · USA</div>
+        <span class="has-list">✓ Route published — 11 places</span>
+      </div>
+      <div class="tour-cta">
+        <button class="primary" onclick="window.open('biss_list_detail.html','_self')">Open NYC route</button>
+        <span class="secondary">Tickets</span>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-date"><div class="month">JUN</div><div class="day">22</div><div class="year">2026</div></div>
+      <div class="tour-info">
+        <h3>The O2 Arena</h3>
+        <div class="city">London, UK</div>
+        <span class="has-list">✓ Route published — 9 places</span>
+      </div>
+      <div class="tour-cta">
+        <button class="primary">Open London route</button>
+        <span class="secondary">Tickets</span>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-date"><div class="month">JUL</div><div class="day">08</div><div class="year">2026</div></div>
+      <div class="tour-info">
+        <h3>Accor Arena</h3>
+        <div class="city">Paris, France</div>
+        <span class="has-list" style="background: var(--coral-soft); color: var(--coral);">⏳ Route drops Jul 1</span>
+      </div>
+      <div class="tour-cta">
+        <button class="primary" style="background: var(--line-soft); color: var(--ink-soft);">🔔 Notify me</button>
+        <span class="secondary">Tickets</span>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-date"><div class="month">JUL</div><div class="day">19</div><div class="year">2026</div></div>
+      <div class="tour-info">
+        <h3>Volkswagen Arena</h3>
+        <div class="city">Istanbul, Türkiye</div>
+        <span class="has-list" style="background: var(--coral-soft); color: var(--coral);">⏳ Route drops Jul 12</span>
+      </div>
+      <div class="tour-cta">
+        <button class="primary" style="background: var(--line-soft); color: var(--ink-soft);">🔔 Notify me</button>
+        <span class="secondary">Tickets</span>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-date"><div class="month">AUG</div><div class="day">02</div><div class="year">2026</div></div>
+      <div class="tour-info">
+        <h3>Tokyo Dome</h3>
+        <div class="city">Tokyo, Japan</div>
+        <span class="has-list" style="background: var(--coral-soft); color: var(--coral);">⏳ Route drops Jul 26</span>
+      </div>
+      <div class="tour-cta">
+        <button class="primary" style="background: var(--line-soft); color: var(--ink-soft);">🔔 Notify me</button>
+        <span class="secondary">Tickets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TAB -->
+  <section id="panel-about" class="panel">
+    <div class="about-grid">
+      <div>
+        <div class="verified-bar">
+          <div class="vb-icon">★</div>
+          <div>This profile is <strong>celebrity-verified</strong> by BiSS. Mira's identity was confirmed through agent representation, government ID, and FaceID match. The gold tick is reserved for public figures with 100K+ followers and active platform participation.</div>
+        </div>
+
+        <div class="about-card" style="margin-bottom: 16px;">
+          <div class="about-h">How Mira uses BiSS</div>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 12px;">Routes are Mira's primary mode here. Rather than reviewing individual subjects one at a time, she publishes curated city routes — usually a week before she's in town for a show. The Notify on new routes button alerts followers the moment a new one drops.</p>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--ink-soft);">She occasionally posts individual verdicts (see the Verdicts tab), but these are the exception. Her authenticity score sits at 94, well above the platform average.</p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-h">Top fans</div>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Followers who've followed Mira's routes the most and added places to their own lists from hers.</p>
+          <div style="display: flex; gap: -8px;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#FF385C,#FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 2px solid white;">S</div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#4A90E2,#9B59B6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 2px solid white; margin-left: -8px;">M</div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#08AEEA,#2AF598); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 2px solid white; margin-left: -8px;">J</div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#FF6B6B,#FFB400); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; border: 2px solid white; margin-left: -8px;">P</div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: white; border: 2px solid var(--line); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; margin-left: -8px;">+2.4K</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-card">
+          <div class="about-h">Profile</div>
+          <div class="about-row"><span class="about-k">Joined</span><span class="about-v">February 2025</span></div>
+          <div class="about-row"><span class="about-k">Verified</span><span class="about-v" style="color: var(--gold-dark);">★ Celebrity tier</span></div>
+          <div class="about-row"><span class="about-k">Based in</span><span class="about-v">Nashville, TN</span></div>
+          <div class="about-row"><span class="about-k">Topics</span><span class="about-v">Coffee, books, vintage, travel</span></div>
+          <div class="about-row"><span class="about-k">Auth score avg</span><span class="about-v" style="color: var(--verified);">94 / 100</span></div>
+          <div class="about-row"><span class="about-k">Strikes</span><span class="about-v">0 / 5</span></div>
+          <div class="about-row"><span class="about-k">Sponsorships</span><span class="about-v">None disclosed</span></div>
+        </div>
+
+        <div class="about-card" style="margin-top: 16px;">
+          <div class="about-h">Verified by</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--verified); font-weight: 700;">✓</span> Government ID</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--verified); font-weight: 700;">✓</span> FaceID match</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--verified); font-weight: 700;">✓</span> Agent / management confirmation</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--verified); font-weight: 700;">✓</span> Cross-platform handle match</div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="color: var(--verified); font-weight: 700;">✓</span> 100K+ verified follower threshold</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function setTab(el, key) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + key).classList.add('active');
+    window.scrollTo({ top: el.parentElement.parentElement.offsetTop - 80, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
